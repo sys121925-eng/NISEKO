@@ -11,17 +11,13 @@
 header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.brand{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:900}.logo{width:31px;height:31px;border-radius:10px;background:var(--blue);color:white;display:grid;place-items:center}.date{font-size:11px;color:var(--muted);font-weight:700}.intro{font-size:12px;color:#758091;font-weight:700;margin-bottom:5px}h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
 .tabs{display:flex;gap:7px;margin-bottom:15px}.tabs button{flex:1;height:43px;border:0;border-radius:13px;background:#e9edf3;color:#7e8997;font-size:12px;font-weight:850}.tabs button.active{background:var(--blue);color:#fff}
 .page{display:none}.page.active{display:block}.card{background:#fff;border-radius:19px;padding:18px;margin-bottom:13px;box-shadow:0 3px 14px #14233708}.cardhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.cardhead strong{font-size:16px;font-weight:900}.hint{font-size:10px;color:var(--muted);font-weight:700}.moneyhero{padding:17px;border-radius:15px;background:var(--bluebg);margin-bottom:14px}.moneyhero small{font-size:11px;color:#6e87a7;font-weight:800}.moneyhero strong{display:block;font-size:27px;color:var(--blue);letter-spacing:-.7px;margin-top:5px}
-.denomrow{display:grid;grid-template-columns:75px minmax(55px,1fr) minmax(55px,1fr) minmax(55px,1fr) 82px;gap:6px;align-items:center;padding:7px 0;border-top:1px solid #f0f2f5}.denomrow.head{border:0;padding:0 0 7px;font-size:9px;color:#9aa3ad;font-weight:800;text-align:center}.denomrow.head span:first-child{text-align:left}.denom{font-size:13px;font-weight:900}.qty{width:100%;min-width:0;height:37px;border:1px solid var(--line);border-radius:9px;background:#f8f9fb;text-align:center;font-size:14px;font-weight:800;outline:0;color:var(--ink);padding:0 3px}.qty:focus,.fieldinput:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px #3182f619}.cellmoney{text-align:right;font-size:11px;font-weight:800;color:#687382}.sumrow{display:flex;justify-content:space-between;align-items:center;background:#f5f8fc;border-radius:12px;padding:12px 13px;margin-top:12px;font-size:12px;color:#687382;font-weight:750}.sumrow strong{font-size:16px;color:var(--ink);font-weight:900}.note{font-size:10px;color:#98a1ac;line-height:1.6;margin-top:10px}
-.allochead{display:grid;grid-template-columns:75px 1fr 1fr 1fr;gap:7px;padding:0 0 8px;font-size:9px;color:#9aa3ad;font-weight:850;text-align:center}.allocrow{display:grid;grid-template-columns:75px 1fr 1fr 1fr;gap:7px;align-items:center;padding:7px 0;border-top:1px solid #f0f2f5}.allocrow .denom{font-size:13px}.fieldinput{width:100%;min-width:0;height:37px;border:1px solid var(--line);border-radius:9px;background:#f8f9fb;text-align:center;font-size:14px;font-weight:800;outline:0;padding:0 3px}.remain{font-size:12px;text-align:center;font-weight:900;color:#38465a}.remain.negative{color:var(--red)}
+.denomrow{display:grid;grid-template-columns:75px minmax(70px,1fr) minmax(70px,1fr);gap:6px;align-items:center;padding:7px 0;border-top:1px solid #f0f2f5}.denomrow.head{border:0;padding:0 0 7px;font-size:9px;color:#9aa3ad;font-weight:800;text-align:center}.denomrow.head span:first-child{text-align:left}.denom{font-size:13px;font-weight:900}.qty{width:100%;min-width:0;height:37px;border:1px solid var(--line);border-radius:9px;background:#f8f9fb;text-align:center;font-size:14px;font-weight:800;outline:0;color:var(--ink);padding:0 3px}.qty:focus,.fieldinput:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px #3182f619}.cellmoney{text-align:right;font-size:11px;font-weight:800;color:#687382}.sumrow{display:flex;justify-content:space-between;align-items:center;background:#f5f8fc;border-radius:12px;padding:12px 13px;margin-top:12px;font-size:12px;color:#687382;font-weight:750}.sumrow strong{font-size:16px;color:var(--ink);font-weight:900}.note{font-size:10px;color:#98a1ac;line-height:1.6;margin-top:10px}
+.allochead{display:grid;grid-template-columns:75px 1fr 1fr 1fr;gap:7px;padding:0 0 8px;font-size:9px;color:#9aa3ad;font-weight:850;text-align:center}.allocrow{display:grid;grid-template-columns:75px 1fr 1fr 1fr;gap:7px;align-items:center;padding:7px 0;border-top:1px solid #f0f2f5}.deposithead,.depositrow,.remainhead,.remainrow{grid-template-columns:75px 1fr 1fr}.allocrow .denom{font-size:13px}.fieldinput{width:100%;min-width:0;height:37px;border:1px solid var(--line);border-radius:9px;background:#f8f9fb;text-align:center;font-size:14px;font-weight:800;outline:0;padding:0 3px}.remain{font-size:12px;text-align:center;font-weight:900;color:#38465a}.remain.negative{color:var(--red)}
 .sectionlabel{font-size:12px;font-weight:900;margin:0 0 10px}.formula{border-radius:13px;background:#f5f8fc;padding:13px;margin-top:12px}.formula div{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:11px;color:#788392}.formula strong{color:#344052}.formula .strong{border-top:1px solid #e5eaf0;margin-top:5px;padding-top:10px;font-weight:900;color:var(--ink)}.formula .strong strong{font-size:15px;color:var(--blue)}
 .status{display:flex;gap:10px;align-items:center;border-radius:13px;background:var(--greenbg);padding:13px;margin-top:12px}.status.bad{background:var(--redbg)}.statusicon{width:29px;height:29px;display:grid;place-items:center;border-radius:50%;background:#d4f1e1;color:var(--green);font-weight:900;flex:none}.status.bad .statusicon{background:#ffdddd;color:var(--red)}.statustext{font-size:12px;font-weight:900;color:var(--green)}.status.bad .statustext{color:var(--red)}.statusnote{font-size:10px;color:#87918c;margin-top:3px}
 .actions{display:flex;gap:8px;margin-top:14px}.actions button{height:46px;border:0;border-radius:12px;padding:0 15px;background:#e9edf3;color:#5f6b79;font-size:12px;font-weight:850}.actions .primary{flex:1;background:var(--blue);color:white}.toast{text-align:center;min-height:18px;padding-top:7px;font-size:11px;color:var(--blue);font-weight:750}
 .printonly{display:none}
-@media(max-width:430px){.app{padding:17px 12px 35px}.card{padding:14px}.denomrow{grid-template-columns:57px minmax(43px,1fr) minmax(43px,1fr) minmax(43px,1fr) 62px;gap:4px}.denomrow.head{font-size:8px}.denom{font-size:12px}.qty{height:35px;font-size:13px}.cellmoney{font-size:10px}.allochead,.allocrow{grid-template-columns:57px 1fr 1fr 1fr;gap:5px}.allocrow .denom{font-size:12px}.fieldinput{height:35px;font-size:13px}.remain{font-size:11px}}
-@page{size:A4 portrait;margin:12mm}
-@media print{
- body{background:#fff;color:#111;font-family:Arial,"Apple SD Gothic Neo",sans-serif}.app{display:none!important}.printonly{display:block!important}.printsheet{width:100%;font-size:10pt}.printtop{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #222;padding-bottom:8px;margin-bottom:12px}.printtop h1{font-size:20pt;margin:0}.printdate{font-size:9pt}.printsummary{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:12px}.printbox{border:1px solid #bbb;border-radius:5px;padding:8px}.printbox span{display:block;font-size:8pt;color:#555;margin-bottom:5px}.printbox strong{font-size:13pt}.printsection{margin:11px 0}.printsection h2{font-size:11pt;margin:0 0 6px;padding-bottom:4px;border-bottom:1px solid #555}.printtable{width:100%;border-collapse:collapse;font-size:9pt}.printtable th,.printtable td{border:1px solid #bbb;padding:5px 6px;text-align:right}.printtable th{background:#f0f0f0;font-weight:700}.printtable th:first-child,.printtable td:first-child{text-align:left}.printtable tfoot td{font-weight:800;background:#f7f7f7}.printformula{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.printformula>div{border:1px solid #bbb;border-radius:5px;padding:9px}.printformula h3{font-size:10pt;margin:0 0 7px}.printformula p{display:flex;justify-content:space-between;margin:5px 0;font-size:9pt}.printstatus{margin-top:10px;border:1px solid #999;padding:9px;font-weight:700}.printmemo{margin-top:12px;border:1px solid #aaa;height:52px;padding:7px;font-size:9pt}.printfoot{margin-top:8px;font-size:8pt;color:#555;text-align:right}
-}
+@media(max-width:430px){.app{padding:17px 12px 35px}.card{padding:14px}.denomrow{grid-template-columns:57px minmax(55px,1fr) minmax(55px,1fr);gap:4px}.denomrow.head{font-size:8px}.denom{font-size:12px}.qty{height:35px;font-size:13px}.cellmoney{font-size:10px}.allochead,.allocrow{grid-template-columns:57px 1fr 1fr 1fr;gap:5px}.deposithead,.depositrow,.remainhead,.remainrow{grid-template-columns:57px 1fr 1fr}.allocrow .denom{font-size:12px}.fieldinput{height:35px;font-size:13px}.remain{font-size:11px}}
 </style>
 </head>
 <body>
@@ -34,7 +30,7 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
  <div class="card">
   <div class="cardhead"><strong>① 실제 보유 현금</strong><span class="hint">현재 레지 현금 전체</span></div>
   <div class="moneyhero"><small>실제 현금 합계</small><strong id="actualTotal">¥0</strong></div>
-  <div class="denomrow head"><span>권종</span><span>보유 개수</span><span>개당 금액</span><span>보유 금액</span><span>합계</span></div>
+  <div class="denomrow head"><span>권종</span><span>보유 개수</span><span>보유 금액</span></div>
   <div id="actualRows"></div>
   <div class="sumrow"><span>실제 보유 현금 합계</span><strong id="actualBottom">¥0</strong></div>
   <div class="note">현재 레지에 있는 지폐와 동전을 종류별로 세어 입력해 주세요.</div>
@@ -45,7 +41,7 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 <section class="page" id="page3">
  <div class="card">
   <div class="cardhead"><strong>① 보증금으로 따로 보관</strong><span class="hint">빼낼 권종 개수 입력</span></div>
-  <div class="allochead"><span>권종</span><span>보증금 개수</span><span>금액</span><span>메모</span></div>
+  <div class="allochead deposithead"><span>권종</span><span>보증금 개수</span><span>금액</span></div>
   <div id="depositRows"></div>
   <div class="sumrow"><span>보증금 합계</span><strong id="depositTotal">¥0</strong></div>
  </div>
@@ -57,12 +53,12 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
  </div>
  <div class="card">
   <div class="cardhead"><strong>③ 다음 날 오픈 준비금</strong><span class="hint">현재 남아 있는 현금</span></div>
-  <div class="allochead"><span>권종</span><span>현재 잔여 개수</span><span>현재 잔여 금액</span><span></span></div>
+  <div class="allochead remainhead"><span>권종</span><span>현재 잔여 개수</span><span>현재 잔여 금액</span></div>
   <div id="remainingRows"></div>
   <div class="sumrow"><span>다음 날 레지에 남는 현금</span><strong id="fRemain">¥0</strong></div>
   <div class="note">보증금과 당일 매출 회수분을 제외하고 레지에 남는 지폐·동전 수량이에요. 이 수량을 다음 날 오픈 준비금으로 사용하면 돼요.</div>
  </div>
- <div class="actions"><button type="button" id="back2">← 매출 마감</button><button type="button" class="primary" id="print">A4 정산표 인쇄</button></div>
+ <div class="actions"><button type="button" id="back2">← 매출 마감</button></div>
 </section>
 
 <section class="page" id="page2">
@@ -95,38 +91,7 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 
 </main>
 
-<section class="printonly" id="printSheet">
- <div class="printsheet">
-  <div class="printtop"><h1>현금 마감 정산표</h1><div class="printdate" id="printDate"></div></div>
-  <div class="printsummary">
-   <div class="printbox"><span>실제 보유 현금</span><strong id="pActual">¥0</strong></div>
-   <div class="printbox"><span>보증금 별도 보관</span><strong id="pDeposit">¥0</strong></div>
-   <div class="printbox"><span>당일 매출 현금 회수</span><strong id="pSales">¥0</strong></div>
-   <div class="printbox"><span>레지 잔여 현금</span><strong id="pRemain">¥0</strong></div>
-  </div>
-  <div class="printsection"><h2>매출 마감</h2>
-   <table class="printtable"><tbody>
-    <tr><td>레지 총매출</td><td id="pRegister">¥0</td><td>카드 매출</td><td id="pCard">¥0</td></tr>
-    <tr><td>기타 결제</td><td id="pOther">¥0</td><td>계산상 현금 매출</td><td id="pCashSales">¥0</td></tr>
-   </tbody></table>
-   <table class="printtable" style="margin-top:5px"><thead><tr><th>기타 결제 항목</th><th>금액</th></tr></thead><tbody id="pOtherRows"></tbody></table>
-   <div class="printstatus" id="pSalesCheck">현금 매출 회수 금액을 확인해 주세요.</div>
-  </div>
-  <div class="printsection"><h2>권종별 현금 분배 내역</h2>
-   <table class="printtable"><thead><tr><th>권종</th><th>실제 보유 개수</th><th>실제 보유 금액</th><th>보증금 개수</th><th>보증금 금액</th><th>매출 회수 개수</th><th>매출 회수 금액</th><th>잔여 개수</th><th>잔여 금액</th></tr></thead><tbody id="pRows"></tbody><tfoot><tr><td>합계</td><td id="pActualQty">-</td><td id="pActualSum">¥0</td><td id="pDepQty">-</td><td id="pDepSum">¥0</td><td id="pSalesQty">-</td><td id="pSalesSum">¥0</td><td id="pRemainQty">-</td><td id="pRemainSum">¥0</td></tr></tfoot></table>
-  </div>
-  <div class="printsection"><h2>다음 날 오픈 준비금 · 현재 잔여 현금</h2>
-   <table class="printtable"><thead><tr><th>권종</th><th>잔여 개수</th><th>잔여 금액</th></tr></thead><tbody id="pFloatRows"></tbody><tfoot><tr><td>합계</td><td id="pFloatRemainQty">-</td><td id="pFloatSum">¥0</td></tr></tfoot></table>
-  </div>
-  <div class="printformula">
-   <div><h3>마감 현금 계산</h3><p><span>실제 보유 현금</span><b id="pFormulaActual">¥0</b></p><p><span>− 보증금</span><b id="pFormulaDeposit">¥0</b></p><p><span>− 매출 현금 회수</span><b id="pFormulaSales">¥0</b></p><p><b>레지 잔여 현금</b><b id="pFormulaRemain">¥0</b></p></div>
-   <div><h3>매출 마감 확인</h3><p><span>계산상 현금 매출</span><b id="pFormulaCashSales">¥0</b></p><p><span>실제 매출 회수</span><b id="pFormulaSalesTaken">¥0</b></p><p><b>차이</b><b id="pFormulaSalesGap">¥0</b></p><p><span>확인</span><b id="pFormulaStatus">-</b></p></div>
-  </div>
-  <div class="printstatus" id="pStatus">준비금 수량을 확인해 주세요.</div>
-  <div class="printmemo">메모 / 확인 사항:</div>
-  <div class="printfoot">현금 마감 정산표 · 담당자: ____________________ · 확인자: ____________________</div>
- </div>
-</section>
+
 
 <script>
 (function(){
@@ -135,14 +100,16 @@ const DENOMS=[10000,5000,1000,500,100,50,10],$=id=>document.getElementById(id),f
 const vals={actual:Array(7).fill(0),deposit:Array(7).fill(0),sales:Array(7).fill(0)};
 function rowHTML(type,i){
  const d=DENOMS[i];
- if(type==="actual")return `<div class="denomrow"><div class="denom">${fmt(d)}</div><input class="qty" data-type="actual" data-i="${i}" type="number" min="0" step="1" inputmode="numeric" placeholder="0" aria-label="${d}엔 실제 보유 개수"><span class="cellmoney">${fmt(d)}</span><span class="cellmoney" id="actualAmount${i}">¥0</span><span class="cellmoney" id="actualQty${i}">0개</span></div>`;
+ if(type==="actual")return `<div class="denomrow"><div class="denom">${fmt(d)}</div><input class="qty" data-type="actual" data-i="${i}" type="number" min="0" step="1" inputmode="numeric" placeholder="0" aria-label="${d}엔 실제 보유 개수"><span class="cellmoney" id="actualAmount${i}">¥0</span></div>`;
  const label=type==="deposit"?"보증금":type==="sales"?"매출 회수":"준비금 목표";
- return `<div class="allocrow"><div class="denom">${fmt(d)}</div><input class="fieldinput" data-type="${type}" data-i="${i}" type="number" min="0" step="1" inputmode="numeric" placeholder="0" aria-label="${d}엔 ${label} 개수"><span class="cellmoney" id="${type}Amount${i}">¥0</span><span class="remain" id="${type}Extra${i}">${type==="sales"?"0개":type==="float"?"0개":"—"}</span></div>`;
+ const input=`<input class="fieldinput" data-type="${type}" data-i="${i}" type="number" min="0" step="1" inputmode="numeric" placeholder="0" aria-label="${d}엔 ${label} 개수">`;
+  if(type==="deposit")return `<div class="allocrow depositrow"><div class="denom">${fmt(d)}</div>${input}<span class="cellmoney" id="depositAmount${i}">¥0</span></div>`;
+  return `<div class="allocrow"><div class="denom">${fmt(d)}</div>${input}<span class="cellmoney" id="salesAmount${i}">¥0</span><span class="remain" id="salesExtra${i}">0개</span></div>`;
 }
 $("actualRows").innerHTML=DENOMS.map((_,i)=>rowHTML("actual",i)).join("");
 $("depositRows").innerHTML=DENOMS.map((_,i)=>rowHTML("deposit",i)).join("");
 $("salesRows").innerHTML=DENOMS.map((_,i)=>rowHTML("sales",i)).join("");
-$("remainingRows").innerHTML=DENOMS.map((d,i)=>`<div class="allocrow"><div class="denom">${fmt(d)}</div><span class="remain" id="remainQty${i}">0개</span><span class="cellmoney" id="remainAmount${i}">¥0</span><span></span></div>`).join("");
+$("remainingRows").innerHTML=DENOMS.map((d,i)=>`<div class="allocrow remainrow"><div class="denom">${fmt(d)}</div><span class="remain" id="remainQty${i}">0개</span><span class="cellmoney" id="remainAmount${i}">¥0</span></div>`).join("");
 function nav(n){[1,2,3].forEach(i=>{$("page"+i).classList.toggle("active",i===n);$("tab"+i).classList.toggle("active",i===n);});window.scrollTo({top:0,behavior:"smooth"});}
 $("tab1").onclick=()=>nav(1);$("tab2").onclick=()=>nav(2);$("tab3").onclick=()=>nav(3);$("next2").onclick=()=>nav(2);$("back1").onclick=()=>nav(1);$("next3").onclick=()=>nav(3);$("back2").onclick=()=>nav(2);
 document.querySelectorAll("[data-type]").forEach(input=>input.addEventListener("input",()=>{const t=input.dataset.type,i=Number(input.dataset.i),v=input.value.trim()===""?0:Number(input.value);vals[t][i]=Number.isFinite(v)&&v>=0?Math.floor(v):0;calculate();}));
@@ -172,7 +139,7 @@ function calculate(){
  $("actualTotal").textContent=fmt(actual);$("actualBottom").textContent=fmt(actual);
  $("depositTotal").textContent=fmt(deposit);$("salesCashTotal").textContent=fmt(sales);$("fRemain").textContent=fmt(remain);
  DENOMS.forEach((d,i)=>{
-  $("actualAmount"+i).textContent=fmt(vals.actual[i]*d);$("actualQty"+i).textContent=vals.actual[i]+"개";
+  $("actualAmount"+i).textContent=fmt(vals.actual[i]*d);
   $("depositAmount"+i).textContent=fmt(vals.deposit[i]*d);$("salesAmount"+i).textContent=fmt(vals.sales[i]*d);
   $("salesExtra"+i).textContent=remainQty[i]+"개";$("salesExtra"+i).classList.toggle("negative",remainQty[i]<0);
   $("remainQty"+i).textContent=remainQty[i]+"개";$("remainQty"+i).classList.toggle("negative",remainQty[i]<0);$("remainAmount"+i).textContent=fmt(remainQty[i]*d);
@@ -184,22 +151,6 @@ function calculate(){
  const salesGap=sales-salesClose.cash;
  return {actual,deposit,sales,remainQty,remain,invalid,salesClose,salesGap};
 }
-function updatePreview(){
- const r=calculate();
- const date=new Date();$("printDate").textContent=new Intl.DateTimeFormat("ko-KR",{year:"numeric",month:"long",day:"numeric",weekday:"short"}).format(date);
- $("pActual").textContent=fmt(r.actual);$("pDeposit").textContent=fmt(r.deposit);$("pSales").textContent=fmt(r.sales);$("pRemain").textContent=fmt(r.remain);
- $("pRegister").textContent=fmt(r.salesClose.register);$("pCard").textContent=fmt(r.salesClose.card);$("pOther").textContent=fmt(r.salesClose.other);$("pCashSales").textContent=fmt(r.salesClose.cash);
- $("pOtherRows").innerHTML=otherPayments.map(x=>`<tr><td>${esc(x.name||"기타 결제")}</td><td>${fmt(Number(x.amount)||0)}</td></tr>`).join("");
- $("pSalesCheck").textContent=r.salesClose.invalid?"오류: 카드 및 기타 결제가 레지 매출을 초과합니다.":r.salesClose.register===0?"매출 마감 금액이 입력되지 않았습니다.":r.salesGap===0?"확인 완료: 계산상 현금 매출과 실제 매출 회수 금액이 일치합니다.":`차이 확인: 계산상 현금 매출 ${fmt(r.salesClose.cash)} / 실제 회수 ${fmt(r.sales)} / 차이 ${fmt(Math.abs(r.salesGap))}`;
- let aq=0,dq=0,sq=0,rq=0,fq=0,fdq=0;
- $("pRows").innerHTML=DENOMS.map((d,i)=>{const a=vals.actual[i],dep=vals.deposit[i],s=vals.sales[i],rem=r.remainQty[i];aq+=a;dq+=dep;sq+=s;rq+=rem;return `<tr><td>${fmt(d)}</td><td>${a}개</td><td>${fmt(a*d)}</td><td>${dep}개</td><td>${fmt(dep*d)}</td><td>${s}개</td><td>${fmt(s*d)}</td><td>${rem}개</td><td>${fmt(rem*d)}</td></tr>`}).join("");
- $("pActualQty").textContent=aq+"개";$("pActualSum").textContent=fmt(r.actual);$("pDepQty").textContent=dq+"개";$("pDepSum").textContent=fmt(r.deposit);$("pSalesQty").textContent=sq+"개";$("pSalesSum").textContent=fmt(r.sales);$("pRemainQty").textContent=rq+"개";$("pRemainSum").textContent=fmt(r.remain);
- $("pFloatRows").innerHTML=DENOMS.map((d,i)=>`<tr><td>${fmt(d)}</td><td>${r.remainQty[i]}개</td><td>${fmt(r.remainQty[i]*d)}</td></tr>`).join("");
- $("pFloatRemainQty").textContent=r.remainQty.reduce((a,b)=>a+b,0)+"개";$("pFloatSum").textContent=fmt(r.remain);
- $("pFormulaActual").textContent=fmt(r.actual);$("pFormulaDeposit").textContent="− "+fmt(r.deposit);$("pFormulaSales").textContent="− "+fmt(r.sales);$("pFormulaRemain").textContent=fmt(r.remain);$("pFormulaCashSales").textContent=fmt(r.salesClose.cash);$("pFormulaSalesTaken").textContent=fmt(r.sales);$("pFormulaSalesGap").textContent=(r.salesGap>0?"+":"")+fmt(r.salesGap);$("pFormulaStatus").textContent=r.invalid?"분배 개수 확인":r.salesClose.invalid?"매출 입력 확인":r.salesClose.register>0&&r.salesGap!==0?"매출 회수 차이":"확인";
- $("pStatus").textContent=r.invalid?"주의: 실제 보유 개수보다 보증금·매출 회수 개수가 많습니다.":r.salesClose.invalid?"주의: 카드 및 기타 결제가 레지 매출을 초과합니다.":r.salesClose.register>0&&r.salesGap!==0?`주의: 계산상 현금 매출과 실제 회수 금액이 ${fmt(Math.abs(r.salesGap))} 차이 납니다.`:"현금 마감 및 잔여 권종 확인 완료.";
-}
-$("print").onclick=()=>{updatePreview();window.print();};
 $("today").textContent=new Intl.DateTimeFormat("ja-JP",{year:"numeric",month:"2-digit",day:"2-digit",weekday:"short"}).format(new Date());
 renderOther();calculate();
 })();
