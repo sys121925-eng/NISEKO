@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f8fc">
+<title>현금 마감</title>
+<style>
+:root{--bg:#f6f8fc;--card:#fff;--ink:#191f28;--muted:#8b95a1;--line:#edf0f4;--blue:#3182f6;--blue-soft:#eaf3ff;--green:#159b62;--green-soft:#e9f8f0;--red:#e34b4b;--red-soft:#fff0f0;--shadow:0 3px 14px rgba(20,35,55,.045)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-variant-numeric:tabular-nums}
+button,input{font:inherit}
+.app{max-width:620px;margin:0 auto;padding:24px 18px 42px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:850;font-size:17px;letter-spacing:-.7px}
+.logo{width:32px;height:32px;border-radius:11px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:17px}
+.date{font-size:11px;color:var(--muted);font-weight:650}
+.greeting{font-size:13px;color:#687382;font-weight:650;margin-bottom:7px}
+h1{font-size:25px;letter-spacing:-1.2px;margin:0 0 18px;font-weight:850}
+.hero{background:var(--blue);color:white;border-radius:23px;padding:22px 22px 21px;box-shadow:0 8px 18px #3182f626;margin-bottom:17px}
+.hero-label{font-size:12px;color:#dceaff;font-weight:700}
+.hero-amount{font-size:39px;font-weight:850;letter-spacing:-1.8px;margin:9px 0 5px}
+.hero-caption{font-size:11px;color:#dceaff}
+.card{background:var(--card);border-radius:20px;padding:19px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.head-left{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:850;letter-spacing:-.5px}
+.step{width:25px;height:25px;border-radius:9px;background:var(--blue-soft);color:var(--blue);font-size:11px;font-weight:900;display:grid;place-items:center}
+.caption{font-size:10px;color:var(--muted);font-weight:650}
+.table-head,.cash-row{display:grid;grid-template-columns:1fr 76px 100px;gap:9px;align-items:center}
+.table-head{font-size:10px;color:#a0a9b4;font-weight:750;padding:0 3px 8px}
+.table-head span:nth-child(2){text-align:center}.table-head span:last-child{text-align:right}
+.cash-row{padding:7px 3px;border-top:1px solid #f1f3f6}
+.denom{font-size:14px;font-weight:800;letter-spacing:-.3px}
+.qty{width:100%;height:37px;border:1px solid #e9edf2;border-radius:10px;background:#f8f9fb;text-align:center;font-size:15px;font-weight:800;outline:none;color:var(--ink)}
+.qty:focus,.money:focus{border-color:var(--blue);background:white;box-shadow:0 0 0 3px #3182f619}
+.row-total{text-align:right;font-size:12px;color:#657180;font-weight:750}
+.sumline{display:flex;justify-content:space-between;align-items:center;background:#f6f8fb;border-radius:12px;padding:13px 14px;margin-top:13px}
+.sumline span{font-size:12px;color:#687382;font-weight:700}.sumline strong{font-size:16px;font-weight:850}
+.field{margin-top:15px}.field:first-of-type{margin-top:0}
+.field-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.field-label label{font-size:13px;font-weight:800}.field-label span{font-size:10px;color:#a1aab5;font-weight:700}
+.moneybox{display:flex;align-items:center;gap:8px;height:49px;padding:0 14px;border:1px solid #e9edf2;background:#f8f9fb;border-radius:12px}
+.moneybox:focus-within{border-color:var(--blue);background:white;box-shadow:0 0 0 3px #3182f619}
+.currency{font-size:15px;color:#7e8996;font-weight:750}
+.money{width:100%;border:0;outline:0;background:transparent;font-size:18px;font-weight:800;color:var(--ink);min-width:0}
+.money::placeholder{color:#c1c8d0}
+.helper{font-size:11px;color:#9aa3ad;margin-top:9px}
+.other-payments{margin-top:10px}
+.payment-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(105px,.85fr) 34px;gap:8px;align-items:center;margin-top:9px}
+.payment-name,.payment-amount{height:43px;min-width:0;border:1px solid #e9edf2;border-radius:11px;background:#f8f9fb;padding:0 11px;outline:none;font-size:13px;font-weight:750;color:var(--ink)}
+.payment-amount{width:100%;text-align:right;font-size:15px}
+.payment-name:focus,.payment-amount:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px #3182f619}
+.payment-amount-wrap{display:flex;align-items:center;gap:5px}.payment-amount-wrap b{font-size:12px;color:#7e8996}
+.remove-payment{width:32px;height:32px;padding:0;border:0;border-radius:50%;background:#f0f2f5;color:#8b95a1;font-size:18px;line-height:1}
+.add-payment{height:39px;margin-top:11px;padding:0 13px;border:1px solid #dce8fa;border-radius:11px;background:#f4f8ff;color:var(--blue);font-size:12px;font-weight:850}
+.other-total{display:flex;justify-content:space-between;align-items:center;margin-top:13px;padding:12px 13px;border-radius:12px;background:#f5f8fc;font-size:12px;color:#687382;font-weight:750}
+.other-total strong{font-size:15px;color:var(--ink)}
+
+.results{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:13px}
+.result-tile{padding:15px;border-radius:15px;background:#f5f8fc}
+.result-tile.primary{background:var(--blue-soft)}
+.tile-label{font-size:11px;color:#718096;font-weight:750}
+.tile-value{font-size:21px;font-weight:900;letter-spacing:-.8px;margin-top:7px;overflow-wrap:anywhere}
+.primary .tile-value{color:var(--blue)}
+.breakdown{border:1px solid var(--line);border-radius:14px;padding:11px 13px}
+.break-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:12px;color:#748091}
+.break-row strong{color:#354052;font-weight:750}
+.break-row.total{border-top:1px solid var(--line);margin-top:5px;padding-top:11px;color:var(--ink);font-weight:850}
+.break-row.total strong{font-size:14px;color:var(--blue)}
+.float{display:flex;justify-content:space-between;align-items:center;padding:13px 2px 4px;font-size:12px;color:#748091}
+.float strong{color:#354052;font-size:13px}
+.diffbox{margin-top:13px;padding:15px;border-radius:15px;background:#f5f8fc}
+.diff-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#748091;font-weight:750}
+.diff-amount{font-size:22px;font-weight:900;letter-spacing:-.7px;color:var(--ink);margin-top:7px}
+.status{display:flex;align-items:center;gap:11px;margin-top:13px;padding:14px;border-radius:14px;background:var(--green-soft)}
+.status.bad{background:var(--red-soft)}
+.status-icon{width:32px;height:32px;border-radius:50%;background:#d4f1e1;color:var(--green);display:grid;place-items:center;font-weight:900;flex:none}
+.status.bad .status-icon{background:#ffdddd;color:var(--red)}
+.status-text{font-size:13px;font-weight:850;color:var(--green)}
+.status.bad .status-text{color:var(--red)}
+.status-note{font-size:10px;color:#84918a;margin-top:3px}
+.actions{display:flex;gap:9px;margin-top:15px}
+button{height:47px;border:0;border-radius:13px;background:#eef1f5;color:#596575;font-size:13px;font-weight:850;padding:0 17px;cursor:pointer}
+button.primary{flex:1;background:var(--blue);color:white;box-shadow:0 5px 12px #3182f624}
+button:active{transform:scale(.985)}
+.toast{text-align:center;height:18px;padding-top:7px;color:var(--blue);font-size:11px;font-weight:750}
+.footer{text-align:center;color:#a4acb6;font-size:10px;line-height:1.7;padding:6px 8px 0}
+@media(max-width:390px){.app{padding:19px 13px 32px}.card{padding:16px}.hero{padding:19px}.table-head,.cash-row{grid-template-columns:1fr 66px 85px;gap:7px}.tile-value{font-size:19px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header><div class="brand"><div class="logo">₩</div>현금 마감</div><div class="date" id="today"></div></header>
+<div class="greeting">오늘도 수고했어요 👋</div>
+<h1>오늘 현금, 얼마나 있나요?</h1>
+<section class="hero">
+ <div class="hero-label">실제 보유 현금</div>
+ <div class="hero-amount" id="cashOnHandHero">¥0</div>
+ <div class="hero-caption">권종별 개수를 입력하면 자동으로 계산돼요.</div>
+</section>
+
+<section class="card">
+ <div class="card-head"><div class="head-left"><span class="step">1</span>현금 세기</div><span class="caption">보유 개수 입력</span></div>
+ <div class="table-head"><span>권종</span><span>개수</span><span>금액</span></div>
+ <div id="cashRows"></div>
+ <div class="sumline"><span>실제 현금 합계</span><strong id="cashOnHand">¥0</strong></div>
+</section>
+
+<section class="card">
+ <div class="card-head"><div class="head-left"><span class="step">2</span>매출 입력</div><span class="caption">오늘 매출 기준</span></div>
+ <div class="field"><div class="field-label"><label for="posSales">레지 매출</label><span>전체 매출</span></div><div class="moneybox"><span class="currency">¥</span><input class="money" id="posSales" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></div></div>
+ <div class="field"><div class="field-label"><label for="cardSales">카드 매출</label><span>카드 결제</span></div><div class="moneybox"><span class="currency">¥</span><input class="money" id="cardSales" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></div></div>
+ <div class="field"><div class="field-label"><label>기타 결제</label><span>룸 차지 · 교환권 · 쿠폰 등</span></div></div>
+ <div class="other-payments" id="otherPayments"></div>
+ <button type="button" class="add-payment" id="addPayment">＋ 항목 추가</button>
+ <div class="other-total"><span>기타 결제 합계</span><strong id="otherTotal">¥0</strong></div>
+ <div class="helper">현금·카드 외에 받은 결제 수단을 항목별로 입력해 주세요. 입력한 합계는 현금 매출에서 차감됩니다.</div>
+</section>
+
+<section class="card">
+ <div class="card-head"><div class="head-left"><span class="step">3</span>마감 결과</div><span class="caption">자동 계산</span></div>
+ <div class="results">
+  <div class="result-tile primary"><div class="tile-label">오늘 현금 매출</div><div class="tile-value" id="cashSales">¥0</div></div>
+  <div class="result-tile"><div class="tile-label">예상 현금</div><div class="tile-value" id="expectedCash">¥100,000</div></div>
+ </div>
+ <div class="breakdown">
+  <div class="break-row"><span>레지 매출</span><strong id="rPos">¥0</strong></div>
+  <div class="break-row"><span>− 카드 매출</span><strong id="rCard">¥0</strong></div>
+  <div class="break-row"><span>− 기타 결제</span><strong id="rOther">¥0</strong></div>
+  <div class="break-row total"><span>현금 매출</span><strong id="rCashSales">¥0</strong></div>
+ </div>
+ <div class="float"><span>기본 준비금</span><strong>¥100,000</strong></div>
+ <div class="diffbox">
+  <div class="diff-top"><span>실제 현금과 예상 현금의 차이</span><span>차액</span></div>
+  <div class="diff-amount" id="difference">¥0</div>
+ </div>
+ <div class="status" id="statusBox" aria-live="polite"><div class="status-icon" id="statusIcon">✓</div><div><div class="status-text" id="statusText">금액을 입력해 주세요.</div><div class="status-note" id="statusNote">실제 현금과 예상 현금을 비교합니다.</div></div></div>
+ <div class="actions"><button type="button" id="reset">초기화</button><button type="button" class="primary" id="copy">정산 결과 복사</button></div>
+ <div class="toast" id="toast" aria-live="polite"></div>
+</section>
+<div class="footer">현금 매출 = 레지 매출 − 카드 매출 − 기타 결제<br>예상 현금 = 현금 매출 + 기본 준비금 ¥100,000<br>차액 = 실제 현금 − 예상 현금</div>
+</main>
+<script>
+(()=>{
+ const denominations=[10000,5000,1000,500,100,50,10],host=document.getElementById('cashRows');
+ const paymentHost=document.getElementById('otherPayments');
+ const fmt=n=>'¥'+Math.round(n).toLocaleString('ja-JP');
+ function addPayment(name=''){
+  const row=document.createElement('div');row.className='payment-row';
+  const label=document.createElement('input');label.className='payment-name';label.type='text';label.placeholder='예: 룸 차지, 교환권';label.value=name;label.setAttribute('aria-label','기타 결제 항목명');
+  const amountWrap=document.createElement('div');amountWrap.className='payment-amount-wrap';
+  const yen=document.createElement('b');yen.textContent='¥';
+  const amount=document.createElement('input');amount.className='payment-amount';amount.type='number';amount.min='0';amount.step='1';amount.inputMode='numeric';amount.placeholder='금액';amount.setAttribute('aria-label','기타 결제 금액');
+  amountWrap.append(yen,amount);
+  const remove=document.createElement('button');remove.type='button';remove.className='remove-payment';remove.textContent='×';remove.setAttribute('aria-label','항목 삭제');
+  remove.addEventListener('click',()=>{row.remove();calculate();});
+  label.addEventListener('input',calculate);amount.addEventListener('input',calculate);
+  row.append(label,amountWrap,remove);paymentHost.append(row);calculate();
+ }
+ addPayment('룸 차지');
+ document.getElementById('addPayment').addEventListener('click',()=>addPayment());
+ denominations.forEach(value=>{
+  const row=document.createElement('div');row.className='cash-row';row.dataset.value=value;
+  const label=document.createElement('div');label.className='denom';label.textContent=fmt(value);
+  const input=document.createElement('input');input.className='qty';input.type='number';input.min='0';input.step='1';input.inputMode='numeric';input.placeholder='0';input.setAttribute('aria-label',fmt(value)+' 개수');
+  const total=document.createElement('div');total.className='row-total';total.textContent='¥0';
+  row.append(label,input,total);host.append(row);input.addEventListener('input',calculate);
+ });
+ const get=id=>{const s=document.getElementById(id).value.trim();if(s==='')return 0;const n=Number(s);return Number.isFinite(n)&&n>=0?n:NaN;};
+ function calculate(){
+  let actual=0,valid=true;
+  document.querySelectorAll('.cash-row').forEach(row=>{
+   const input=row.querySelector('input'),n=input.value.trim()===''?0:Number(input.value),v=Number(row.dataset.value);
+   if(!Number.isSafeInteger(n)||n<0||!Number.isSafeInteger(n*v)){valid=false;row.querySelector('.row-total').textContent='확인';return;}
+   actual+=n*v;row.querySelector('.row-total').textContent=fmt(n*v);
+  });
+  const pos=get('posSales'),card=get('cardSales');
+  let other=0;const paymentDetails=[];
+  document.querySelectorAll('.payment-row').forEach(row=>{
+   const name=row.querySelector('.payment-name').value.trim()||'기타 결제';
+   const raw=row.querySelector('.payment-amount').value.trim();
+   const amount=raw===''?0:Number(raw);
+   if(!Number.isFinite(amount)||amount<0){valid=false;return;}
+   other+=amount;paymentDetails.push({name,amount});
+  });
+  if(![pos,card].every(Number.isFinite))valid=false;
+  const cash=pos-card-other,expected=cash+100000,diff=actual-expected;
+  const set=(id,v)=>document.getElementById(id).textContent=v;
+  set('cashOnHand',valid?fmt(actual):'입력 확인');set('cashOnHandHero',valid?fmt(actual):'입력 확인');
+  set('rPos',fmt(pos));set('rCard',fmt(card));set('rOther',fmt(other));set('otherTotal',fmt(other));
+  set('cashSales',valid?fmt(cash):'입력 확인');set('rCashSales',valid?fmt(cash):'입력 확인');
+  set('expectedCash',valid?fmt(expected):'입력 확인');
+  set('difference',valid?((diff>0?'+':'')+fmt(diff)):'입력 확인');
+  const box=document.getElementById('statusBox'),txt=document.getElementById('statusText'),note=document.getElementById('statusNote'),icon=document.getElementById('statusIcon');
+  box.classList.remove('bad');icon.textContent='✓';
+  if(!valid){txt.textContent='입력값을 확인해 주세요.';note.textContent='0 이상의 숫자를 입력해 주세요.';icon.textContent='!';}
+  else if(cash<0){box.classList.add('bad');txt.textContent='매출 입력을 확인해 주세요.';note.textContent='카드 매출과 룸 차지 합계가 레지 매출보다 큽니다.';icon.textContent='!';}
+  else if(diff===0){txt.textContent='현금이 정확히 맞아요';note.textContent='실제 현금과 예상 현금이 일치합니다.';}
+  else if(diff>0){box.classList.add('bad');txt.textContent=fmt(diff)+' 초과';note.textContent='실제 현금이 예상 현금보다 많아요.';icon.textContent='↑';}
+  else{box.classList.add('bad');txt.textContent=fmt(Math.abs(diff))+' 부족';note.textContent='실제 현금이 예상 현금보다 적어요.';icon.textContent='↓';}
+  return {valid,actual,pos,card,other,paymentDetails,cash,expected,diff};
+ }
+ ['posSales','cardSales','roomCharge'].forEach(id=>document.getElementById(id).addEventListener('input',calculate));
+ document.getElementById('today').textContent=new Intl.DateTimeFormat('ja-JP',{year:'numeric',month:'2-digit',day:'2-digit',weekday:'short'}).format(new Date());
+ document.getElementById('reset').addEventListener('click',()=>{document.querySelectorAll('input').forEach(i=>i.value='');paymentHost.innerHTML='';addPayment('룸 차지');calculate();document.getElementById('toast').textContent='입력값을 초기화했어요.';});
+ document.getElementById('copy').addEventListener('click',()=>{
+  const r=calculate(),toast=document.getElementById('toast');
+  if(!r.valid||r.cash<0){toast.textContent='입력값을 확인해 주세요.';return;}
+  const otherLines=r.paymentDetails.filter(x=>x.amount>0).map(x=>x.name+': '+fmt(x.amount));
+  const report=['현금 마감','실제 현금: '+fmt(r.actual),'레지 매출: '+fmt(r.pos),'카드 매출: '+fmt(r.card),'기타 결제:',...(otherLines.length?otherLines:['없음']),'기타 결제 합계: '+fmt(r.other),'오늘 현금 매출: '+fmt(r.cash),'준비금: ¥100,000','예상 현금: '+fmt(r.expected),'차액: '+(r.diff>0?'+':'')+fmt(r.diff),'정산 결과: '+(r.diff===0?'일치':r.diff>0?'현금 초과':'현금 부족')].join('\\n');
+  const area=document.createElement('textarea');area.value=report;area.style.position='absolute';area.style.left='-9999px';document.body.append(area);area.select();
+  try{document.execCommand('copy');toast.textContent='정산 결과를 복사했어요.';}catch(e){toast.textContent='복사할 수 없습니다.';}area.remove();
+ });
+ calculate();
+})();
+</script>
+</body>
+</html>
