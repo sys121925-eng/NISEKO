@@ -102,12 +102,168 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
  .allocrow .denom{font-size:13px}
  .allocrow>.fieldinput{width:76px}
 }
+ 
+
+.result-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 14px}
+.result-metric{background:#f4f7fb;border-radius:16px;padding:16px 14px;min-width:0}
+.result-metric.primary{background:#eaf2ff}
+.result-metric span{display:block;font-size:12px;color:#7c8aa0;font-weight:800;margin-bottom:7px}
+.result-metric strong{display:block;font-size:22px;letter-spacing:-.6px;font-weight:950;white-space:nowrap}
+.result-metric.primary strong{color:#4b80ed}
+.result-breakdown{border:1.5px solid #e9edf2;border-radius:16px;padding:13px 15px}
+.result-breakdown div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;font-size:13px;color:#8792a2}
+.result-breakdown strong{color:#3b4656;font-weight:850;white-space:nowrap}
+.result-breakdown .result-total{border-top:1px solid #e8edf2;margin-top:6px;padding-top:12px;color:#202631;font-weight:900}
+.result-breakdown .result-total strong{font-size:18px;color:#4b80ed}
+.result-float{display:flex;justify-content:space-between;align-items:center;padding:15px 4px 2px;font-size:13px;color:#8490a0;font-weight:750}
+.result-float strong{font-size:17px;color:#3b4656;font-weight:900}
+.result-check{display:flex;align-items:center;gap:11px;border-radius:15px;padding:14px 15px;margin-top:13px;background:#eaf8f0}
+.result-check.bad{background:#fff0f0}
+.result-check-icon{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#d4f1e1;color:#159b62;font-weight:950;flex:none}
+.result-check.bad .result-check-icon{background:#ffdddd;color:#df4b4b}
+.result-check-title{font-size:14px;font-weight:900;color:#159b62}
+.result-check.bad .result-check-title{color:#df4b4b}
+.result-check-note{font-size:11px;color:#7d8998;margin-top:3px;line-height:1.45}
+
+@media(max-width:600px){
+ .top-summary-grid{margin:0 0 17px}
+ .tophero-head{margin-bottom:21px}
+ .tophero-amount{font-size:34px}
+ .result-metric{padding:15px 12px}
+ .result-metric strong{font-size:20px}
+ .result-breakdown{padding:12px 13px}
+}
+@media(max-width:390px){
+ 
+ .result-metric strong{font-size:18px}
+}
+
+.page-header{display:flex;justify-content:space-between;align-items:center;margin:0 0 36px}
+.page-header .brand{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:900;letter-spacing:-.7px}
+.page-header .logo{width:58px;height:58px;border-radius:17px;background:#3182f6;color:#fff;display:grid;place-items:center;font-size:29px;font-weight:900}
+.page-header .date{font-size:16px;color:#929ba8;font-weight:750;white-space:nowrap}
+.welcome{margin:0 0 28px}
+.welcome .greeting{font-size:20px;color:#77818f;font-weight:800;margin-bottom:12px}
+.welcome h1{font-size:36px;line-height:1.22;letter-spacing:-1.6px;font-weight:950;margin:0}
+.tophero{background:#3182f6;border-radius:28px;color:#fff;padding:28px 30px 30px;margin:0 0 22px;box-shadow:0 12px 28px #3182f626}
+.tophero-label{font-size:17px;font-weight:850;color:#ffffffd9}
+.tophero-amount{font-size:54px;line-height:1.15;font-weight:950;letter-spacing:-1.8px;margin-top:16px}
+.tophero-caption{font-size:16px;color:#ffffffdf;margin-top:13px;font-weight:650}
+.top-summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 22px}
+.top-summary-grid .tophero{margin:0;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:24px 25px;border-radius:25px}
+.top-summary-grid .tophero-amount{font-size:34px;letter-spacing:-1px;margin-top:10px;overflow-wrap:anywhere}
+.top-summary-grid .tophero-label,.top-sales-label{font-size:15px;font-weight:850}
+.top-summary-grid .tophero-caption,.top-sales-caption{font-size:12px;margin-top:9px}
+.top-sales-card{min-width:0;background:#fff;border:1px solid #e9edf2;border-radius:25px;padding:24px 25px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 8px 22px #25364d08}
+.top-sales-label{color:#7c8aa0}
+.top-sales-amount{font-size:34px;letter-spacing:-1px;font-weight:950;color:#202631;margin-top:10px;overflow-wrap:anywhere}
+.top-sales-caption{color:#9aa4b2;font-weight:700}
+.formula-details{margin-top:12px;border:1px solid #e9edf2;border-radius:13px;background:#fff;padding:0 13px}
+.formula-details summary{cursor:pointer;list-style:none;padding:12px 1px;color:#718096;font-size:12px;font-weight:850}
+.formula-details summary::-webkit-details-marker{display:none}
+.formula-details summary:after{content:"＋";float:right;color:#4b80ed;font-size:15px}
+.formula-details[open] summary:after{content:"−"}
+.formula-details .formula{margin:0 0 12px}
+@media(max-width:600px){
+ .top-summary-grid{gap:9px;margin-bottom:17px}
+ .top-summary-grid .tophero,.top-sales-card{padding:19px 15px;border-radius:19px}
+ .top-summary-grid .tophero-amount,.top-sales-amount{font-size:23px;letter-spacing:-.7px}
+ .top-summary-grid .tophero-label,.top-sales-label{font-size:12px}
+ .top-summary-grid .tophero-caption,.top-sales-caption{font-size:10px;margin-top:7px}
+}
+@media(max-width:360px){
+ .top-summary-grid{grid-template-columns:1fr}
+ .top-summary-grid .tophero,.top-sales-card{padding:17px 18px}
+}
+
+@media(max-width:600px){
+ .app{padding:22px 18px 34px}
+ .page-header{margin-bottom:34px}
+ .page-header .brand{font-size:21px;gap:11px}
+ .page-header .logo{width:58px;height:58px;border-radius:17px;font-size:28px}
+ .page-header .date{font-size:14px}
+ .welcome{margin-bottom:28px}
+ .welcome .greeting{font-size:19px;margin-bottom:12px}
+ .welcome h1{font-size:34px;letter-spacing:-1.5px}
+ .tophero{padding:27px 28px 29px;border-radius:27px;margin-bottom:20px}
+ .tophero-label{font-size:16px}
+ .tophero-amount{font-size:52px;margin-top:16px}
+ .tophero-caption{font-size:15px;margin-top:13px}
+}
+@media(max-width:390px){
+ .app{padding-left:16px;padding-right:16px}
+ .page-header .date{font-size:12px}
+ .welcome h1{font-size:30px}
+ .tophero{padding:24px 23px 26px}
+ .tophero-amount{font-size:46px}
+ .tophero-caption{font-size:13px}
+}
+
+.exchange-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 15px;border-radius:14px;background:#f5f7fa;cursor:pointer}
+.exchange-toggle strong{display:block;font-size:14px;font-weight:850;color:#202631}
+.exchange-toggle small{display:block;font-size:11px;color:#929ba8;margin-top:4px}
+.exchange-toggle input{width:22px;height:22px;accent-color:#4b80ed;flex:none}
+.exchange-help{font-size:11px;line-height:1.55;color:#8b95a1;margin:12px 1px}
+.exchange-columns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.exchange-box{min-width:0;background:#f7f8fa;border:1px solid #edf0f3;border-radius:14px;padding:12px}
+.exchange-title{font-size:13px;font-weight:900;margin-bottom:3px}
+.exchange-sub{font-size:10px;color:#929ba8;line-height:1.4;margin-bottom:9px}
+.exchange-row{display:grid;grid-template-columns:minmax(48px,1fr) 66px;gap:5px;align-items:center;padding:5px 0;border-top:1px solid #e9edf2}
+.exchange-row span{font-size:11px;font-weight:800;white-space:nowrap}
+.exchange-row input{width:66px;min-width:0;height:34px;border:1px solid #e3e8ef;border-radius:9px;background:#fff;text-align:center;font-weight:800;font-size:13px}
+.exchange-total{display:flex;justify-content:space-between;gap:5px;border-top:1px solid #e1e6ed;padding-top:9px;margin-top:7px;font-size:11px;color:#7b8795;font-weight:800}
+.exchange-total strong{color:#202631;font-size:13px}
+.exchange-check{display:flex;flex-direction:column;gap:3px;margin-top:11px;padding:12px;border-radius:12px;background:#eaf8f0;color:#168354}
+.exchange-check.bad{background:#fff0f0;color:#d44}
+.exchange-check strong{font-size:12px}
+.exchange-check span{font-size:10px;line-height:1.4}
+@media(max-width:430px){
+ .exchange-columns{grid-template-columns:1fr}
+ .exchange-box{padding:11px}
+ .exchange-row{grid-template-columns:1fr 78px}
+ .exchange-row input{width:78px}
+}
+
+.collection-target{background:#edf4ff;border-radius:15px;padding:14px 15px;margin:0 0 13px}
+.collection-target div{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.collection-target span{font-size:12px;color:#57749c;font-weight:800}
+.collection-target strong{font-size:21px;color:#3182f6;font-weight:950;white-space:nowrap}
+.collection-target small{display:block;margin-top:6px;color:#7e91aa;font-size:10px;line-height:1.45}
+.balance-steps{background:#f6f8fb;border-radius:14px;padding:11px 13px;margin-bottom:14px}
+.balance-steps div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:11px;color:#7b8795}
+.balance-steps strong{color:#344052;font-size:12px;font-weight:850}
+.balance-details{margin:0 0 13px;border:1px solid #e9edf2;border-radius:13px;background:#fff;padding:0 13px}
+.balance-details summary{cursor:pointer;list-style:none;padding:12px 1px;color:#718096;font-size:12px;font-weight:850}
+.balance-details summary::-webkit-details-marker{display:none}
+.balance-details summary:after{content:"＋";float:right;color:#4b80ed;font-size:15px}
+.balance-details[open] summary:after{content:"−"}
+.balance-details .balance-steps{margin:0 0 12px}
+
+@media(max-width:430px){.collection-target strong{font-size:19px}.collection-target{padding:13px}.balance-steps{padding:10px 11px}}
 </style>
 </head>
 <body>
 <main class="app">
-<header><div class="brand"><div class="logo">¥</div>현금 마감</div><div class="date" id="today"></div></header>
-<div class="intro">현금 세기부터 다음 날 준비금까지</div><h1>오늘 현금 정산하기</h1>
+<header class="page-header">
+ <div class="brand"><div class="logo">₩</div><span>현금 마감</span></div>
+ <div class="date" id="today"></div>
+</header>
+<section class="welcome">
+ <div class="greeting">오늘도 수고했어요 👋</div>
+ <h1>오늘 현금, 얼마나 있나요?</h1>
+</section>
+<section class="top-summary-grid">
+ <div class="tophero">
+  <div class="tophero-label">실제 보유 현금</div>
+  <div class="tophero-amount" id="topCashTotal">¥0</div>
+  <div class="tophero-caption">현재 레지에 있는 현금</div>
+ </div>
+ <div class="top-sales-card">
+  <div class="top-sales-label">오늘 매출 결과</div>
+  <div class="top-sales-amount" id="topSalesCash">¥0</div>
+  <div class="top-sales-caption">오늘 현금 매출</div>
+ </div>
+</section>
 <nav class="tabs"><button type="button" id="tab1" class="active">1. 현금 세기</button><button type="button" id="tab2">2. 매출 마감</button><button type="button" id="tab3">3. 현금 분배</button></nav>
 
 <section class="page active" id="page1">
@@ -130,17 +286,58 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
   <div class="sumrow"><span>보증금 합계</span><strong id="depositTotal">¥0</strong></div>
  </div>
  <div class="card">
-  <div class="cardhead"><strong>② 당일 매출 현금으로 회수</strong><span class="hint">회수할 권종 개수 입력</span></div>
-  <div class="allochead"><span>권종</span><span>매출 회수 개수</span><span>금액</span><span>남은 개수</span></div>
+  <div class="cardhead"><strong>② 현금 교환</strong><span class="hint">필요한 날에만 사용</span></div>
+  <label class="exchange-toggle" for="exchangeEnabled">
+   <span><strong>오늘 현금 교환을 했어요</strong><small>교환하지 않았다면 켜지 않아도 돼요.</small></span>
+   <input id="exchangeEnabled" type="checkbox">
+  </label>
+  <div id="exchangePanel" hidden>
+   <div class="exchange-help">교환기에 넣은 지폐와 받은 지폐를 각각 입력해 주세요. 교환 전후 금액은 같아야 해요.</div>
+   <div class="exchange-columns">
+    <div class="exchange-box">
+     <div class="exchange-title">교환기에 넣은 돈</div>
+     <div class="exchange-sub">보증금 분리 후 남은 현금에서 차감</div>
+     <div id="exchangeInRows"></div>
+     <div class="exchange-total"><span>투입 합계</span><strong id="exchangeInTotal">¥0</strong></div>
+    </div>
+    <div class="exchange-box">
+     <div class="exchange-title">교환기에서 받은 돈</div>
+     <div class="exchange-sub">레지에 다시 더해짐</div>
+     <div id="exchangeOutRows"></div>
+     <div class="exchange-total"><span>수령 합계</span><strong id="exchangeOutTotal">¥0</strong></div>
+    </div>
+   </div>
+   <div class="exchange-check" id="exchangeCheck">
+    <strong id="exchangeCheckText">교환 금액을 입력해 주세요.</strong>
+    <span id="exchangeCheckNote">투입 금액과 수령 금액이 같아야 해요.</span>
+   </div>
+  </div>
+ </div>
+ <div class="card">
+  <div class="cardhead"><strong>③ 당일 매출 현금으로 회수</strong><span class="hint">회수할 권종 개수 입력</span></div>
+  <div class="collection-target">
+   <div><span>오늘 회수해야 할 현금 매출</span><strong id="collectionCashTarget">¥0</strong></div>
+   <small>매출 마감에서 계산된 금액이에요. 이 금액에 맞춰 지폐 개수를 입력해 주세요.</small>
+  </div>
+  <div class="allochead"><span>권종</span><span>매출 회수 개수</span><span>금액</span><span>회수 가능 개수</span></div>
   <div id="salesRows"></div>
   <div class="sumrow"><span>당일 매출 현금 합계</span><strong id="salesCashTotal">¥0</strong></div>
  </div>
  <div class="card">
-  <div class="cardhead"><strong>③ 다음 날 오픈 준비금</strong><span class="hint">현재 남아 있는 현금</span></div>
+  <div class="cardhead"><strong>④ 최종 레지 현금</strong><span class="hint">교환 후 매출 회수까지 반영</span></div>
+  <details class="balance-details">
+   <summary>현금 계산 내역 보기</summary>
+   <div class="balance-steps">
+    <div><span>실제 보유 현금</span><strong id="stepActual">¥0</strong></div>
+    <div><span>− 보증금 분리</span><strong id="stepDeposit">− ¥0</strong></div>
+    <div><span>± 현금 교환</span><strong id="stepExchange">¥0</strong></div>
+    <div><span>− 매출 현금 회수</span><strong id="stepSales">− ¥0</strong></div>
+   </div>
+  </details>
   <div class="allochead remainhead"><span>권종</span><span>현재 잔여 개수</span><span>현재 잔여 금액</span></div>
   <div id="remainingRows"></div>
   <div class="sumrow"><span>다음 날 레지에 남는 현금</span><strong id="fRemain">¥0</strong></div>
-  <div class="note">보증금과 당일 매출 회수분을 제외하고 레지에 남는 지폐·동전 수량이에요. 이 수량을 다음 날 오픈 준비금으로 사용하면 돼요.</div>
+  <div class="note">교환하지 않은 날은 회수 후 잔액이 그대로 표시돼요. 교환한 날은 투입한 권종을 빼고 받은 권종을 더해 최종 레지 현금을 계산해요.</div>
  </div>
  <div class="actions"><button type="button" id="back2">← 매출 마감</button></div>
 </section>
@@ -161,13 +358,29 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
  </div>
  <div class="card">
   <div class="cardhead"><strong>현금 매출 계산</strong><span class="hint">자동 계산</span></div>
-  <div class="formula">
-   <div><span>레지 총매출</span><strong id="calcRegister">¥0</strong></div>
-   <div><span>− 카드 매출</span><strong id="calcCard">¥0</strong></div>
-   <div><span>− 기타 결제</span><strong id="calcOther">¥0</strong></div>
-   <div class="strong"><span>현금 매출</span><strong id="calcCashSales">¥0</strong></div>
-  </div>
+  <details class="formula-details">
+   <summary>매출 계산 내역 보기</summary>
+   <div class="formula">
+    <div><span>레지 총매출</span><strong id="calcRegister">¥0</strong></div>
+    <div><span>− 카드 매출</span><strong id="calcCard">¥0</strong></div>
+    <div><span>− 기타 결제</span><strong id="calcOther">¥0</strong></div>
+    <div class="strong"><span>현금 매출</span><strong id="calcCashSales">¥0</strong></div>
+   </div>
+  </details>
   <div class="status" id="salesStatus"><div class="statusicon" id="salesStatusIcon">✓</div><div><div class="statustext" id="salesStatusText">매출 금액을 입력해 주세요.</div><div class="statusnote" id="salesStatusNote">계산된 현금 매출을 다음 단계의 실제 매출 현금 회수 금액과 비교해요.</div></div></div>
+ </div>
+ <div class="card">
+  <div class="cardhead"><strong>③ 마감 결과</strong><span class="hint">자동 계산</span></div>
+  <div class="result-metrics">
+   <div class="result-metric primary"><span>오늘 현금 매출</span><strong id="resultCashSales">¥0</strong></div>
+   <div class="result-metric"><span>예상 레지 현금</span><strong id="resultExpectedCash">¥100,000</strong></div>
+  </div>
+  <div class="result-float"><span>기본 준비금</span><strong>¥100,000</strong></div>
+  <div class="result-check" id="resultCheck">
+   <div class="result-check-icon" id="resultCheckIcon">✓</div>
+   <div><div class="result-check-title" id="resultCheckTitle">준비금 차이 없음</div><div class="result-check-note" id="resultCheckNote">실제 보유 현금과 예상 레지 현금을 비교해요.</div></div>
+  </div>
+  <div class="note">예상 레지 현금은 오늘 현금 매출에 기본 준비금 100,000엔을 더한 금액이에요.</div>
  </div>
  <div class="actions"><button type="button" id="back1">← 현금 세기</button><button type="button" class="primary" id="next3">다음 · 현금 분배하기 →</button></div>
 </section>
@@ -181,7 +394,7 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
 (function(){
 "use strict";
 const DENOMS=[10000,5000,1000,500,100,50,10],$=id=>document.getElementById(id),fmt=n=>"¥"+Math.round(n).toLocaleString("ja-JP");
-const vals={actual:Array(7).fill(0),deposit:Array(7).fill(0),sales:Array(7).fill(0)};
+const vals={actual:Array(7).fill(0),deposit:Array(7).fill(0),sales:Array(7).fill(0),exchangeIn:Array(7).fill(0),exchangeOut:Array(7).fill(0)};
 function rowHTML(type,i){
  const d=DENOMS[i];
  if(type==="actual")return `<div class="denomrow"><div class="denom">${fmt(d)}</div><input class="qty" data-type="actual" data-i="${i}" type="number" min="0" step="1" inputmode="numeric" placeholder="0" aria-label="${d}엔 실제 보유 개수"><span class="cellmoney" id="actualAmount${i}">¥0</span></div>`;
@@ -194,6 +407,16 @@ $("actualRows").innerHTML=DENOMS.map((_,i)=>rowHTML("actual",i)).join("");
 $("depositRows").innerHTML=DENOMS.map((_,i)=>rowHTML("deposit",i)).join("");
 $("salesRows").innerHTML=DENOMS.map((_,i)=>rowHTML("sales",i)).join("");
 $("remainingRows").innerHTML=DENOMS.map((d,i)=>`<div class="allocrow remainrow"><div class="denom">${fmt(d)}</div><span class="remain" id="remainQty${i}">0개</span><span class="cellmoney" id="remainAmount${i}">¥0</span></div>`).join("");
+function exchangeRows(type){
+ return DENOMS.map((d,i)=>`<div class="exchange-row"><span>${fmt(d)}</span><input type="number" min="0" step="1" inputmode="numeric" placeholder="0" data-exchange="${type}" data-i="${i}" aria-label="${d}엔 ${type==="exchangeIn"?"교환기 투입":"교환기 수령"} 개수"></div>`).join("");
+}
+$("exchangeInRows").innerHTML=exchangeRows("exchangeIn");
+$("exchangeOutRows").innerHTML=exchangeRows("exchangeOut");
+$("exchangeEnabled").addEventListener("change",()=>{$("exchangePanel").hidden=!$("exchangeEnabled").checked;calculate();});
+document.querySelectorAll("[data-exchange]").forEach(input=>input.addEventListener("input",()=>{
+ const t=input.dataset.exchange,i=Number(input.dataset.i),v=input.value.trim()===""?0:Number(input.value);
+ vals[t][i]=Number.isFinite(v)&&v>=0?Math.floor(v):0;calculate();
+}));
 function nav(n){[1,2,3].forEach(i=>{$("page"+i).classList.toggle("active",i===n);$("tab"+i).classList.toggle("active",i===n);});window.scrollTo({top:0,behavior:"smooth"});}
 $("tab1").onclick=()=>nav(1);$("tab2").onclick=()=>nav(2);$("tab3").onclick=()=>nav(3);$("next2").onclick=()=>nav(2);$("back1").onclick=()=>nav(1);$("next3").onclick=()=>nav(3);$("back2").onclick=()=>nav(2);
 document.querySelectorAll("[data-type]").forEach(input=>input.addEventListener("input",()=>{const t=input.dataset.type,i=Number(input.dataset.i),v=input.value.trim()===""?0:Number(input.value);vals[t][i]=Number.isFinite(v)&&v>=0?Math.floor(v):0;calculate();}));
@@ -218,22 +441,59 @@ function calculateSalesUI(){
 }
 function calculate(){
  const salesClose=calculateSalesUI();
- const actual=totals(vals.actual),deposit=totals(vals.deposit),sales=totals(vals.sales),remainQty=vals.actual.map((n,i)=>n-vals.deposit[i]-vals.sales[i]),remain=totals(remainQty);
- const invalid=remainQty.some(n=>n<0)||vals.deposit.some((n,i)=>n<0)||vals.sales.some((n,i)=>n<0);
- $("actualTotal").textContent=fmt(actual);$("actualBottom").textContent=fmt(actual);
+ const expectedCash=salesClose.cash+100000;
+ $("resultCashSales").textContent=fmt(salesClose.cash);
+ $("topSalesCash").textContent=fmt(salesClose.cash);
+ $("resultExpectedCash").textContent=fmt(expectedCash);
+ const actual=totals(vals.actual);
+ const reserveDifference=actual-expectedCash;
+ const resultCheck=$("resultCheck");
+ resultCheck.classList.toggle("bad",reserveDifference!==0);
+ $("resultCheckIcon").textContent=reserveDifference===0?"✓":"!";
+ $("resultCheckTitle").textContent=reserveDifference===0?"준비금 차이 없음":(reserveDifference>0?"준비금 초과":"준비금 부족");
+ $("resultCheckNote").textContent=reserveDifference===0
+  ?"실제 보유 현금이 예상 레지 현금과 일치해요."
+  :"실제 보유 현금과 예상 레지 현금의 차이: "+(reserveDifference>0?"+ ":"− ")+fmt(Math.abs(reserveDifference));
+ const deposit=totals(vals.deposit),sales=totals(vals.sales);
+ // Register cash sales include the deposit; subtract the separately stored deposit
+ // to calculate the cash sales amount that should actually be collected.
+ const collectionTarget=Math.max(0,salesClose.cash-deposit);
+ const exchangeEnabled=$("exchangeEnabled").checked;
+ const exchangeIn=exchangeEnabled?totals(vals.exchangeIn):0;
+ const exchangeOut=exchangeEnabled?totals(vals.exchangeOut):0;
+ // Order matters: count actual cash -> remove deposit -> apply optional exchange -> collect sales cash.
+ const afterDepositQty=vals.actual.map((n,i)=>n-vals.deposit[i]);
+ const afterExchangeQty=afterDepositQty.map((n,i)=>n-(exchangeEnabled?vals.exchangeIn[i]:0)+(exchangeEnabled?vals.exchangeOut[i]:0));
+ const remainQty=afterExchangeQty.map((n,i)=>n-vals.sales[i]);
+ const remain=totals(remainQty);
+ const afterDeposit=totals(afterDepositQty);
+ const afterExchange=totals(afterExchangeQty);
+ const exchangeMismatch=exchangeEnabled&&exchangeIn!==exchangeOut;
+ const exchangeOverdraw=afterDepositQty.some((n,i)=>n-(exchangeEnabled?vals.exchangeIn[i]:0)<0);
+ const invalid=remainQty.some(n=>n<0)||afterDepositQty.some(n=>n<0)||exchangeOverdraw||exchangeMismatch;
+ $("actualTotal").textContent=fmt(actual);$("actualBottom").textContent=fmt(actual);$("topCashTotal").textContent=fmt(actual);
  $("depositTotal").textContent=fmt(deposit);$("salesCashTotal").textContent=fmt(sales);$("fRemain").textContent=fmt(remain);
+ $("collectionCashTarget").textContent=fmt(collectionTarget);
+ $("stepActual").textContent=fmt(actual);$("stepDeposit").textContent="− "+fmt(deposit);
+ $("stepExchange").textContent=exchangeEnabled?("− "+fmt(exchangeIn)+" / + "+fmt(exchangeOut)):"¥0 (교환 안 함)";
+ $("stepSales").textContent="− "+fmt(sales);
+ $("exchangeInTotal").textContent=fmt(exchangeIn);$("exchangeOutTotal").textContent=fmt(exchangeOut);
+ const exchangeCheck=$("exchangeCheck");exchangeCheck.classList.toggle("bad",exchangeMismatch);
+ if(!exchangeEnabled){$("exchangeCheckText").textContent="오늘은 현금 교환을 하지 않았어요.";$("exchangeCheckNote").textContent="회수 후 남은 현금이 그대로 최종 레지 현금이에요.";}
+ else if(exchangeMismatch){$("exchangeCheckText").textContent="교환 전후 금액이 일치하지 않아요.";$("exchangeCheckNote").textContent="투입 "+fmt(exchangeIn)+" / 수령 "+fmt(exchangeOut)+" — 교환 내역을 확인해 주세요.";}
+ else{$("exchangeCheckText").textContent="교환 금액이 일치해요.";$("exchangeCheckNote").textContent="투입과 수령 모두 "+fmt(exchangeIn)+" — 최종 레지 잔액에 반영했어요.";}
  DENOMS.forEach((d,i)=>{
   $("actualAmount"+i).textContent=fmt(vals.actual[i]*d);
   $("depositAmount"+i).textContent=fmt(vals.deposit[i]*d);$("salesAmount"+i).textContent=fmt(vals.sales[i]*d);
-  $("salesExtra"+i).textContent=remainQty[i]+"개";$("salesExtra"+i).classList.toggle("negative",remainQty[i]<0);
+  $("salesExtra"+i).textContent=afterExchangeQty[i]+"개";$("salesExtra"+i).classList.toggle("negative",afterExchangeQty[i]<0);
   $("remainQty"+i).textContent=remainQty[i]+"개";$("remainQty"+i).classList.toggle("negative",remainQty[i]<0);$("remainAmount"+i).textContent=fmt(remainQty[i]*d);
  });
  const status=$("status");status.classList.remove("bad");$("statusIcon").textContent="✓";
- if(invalid){status.classList.add("bad");$("statusIcon").textContent="!";$("statusText").textContent="분배 개수를 확인해 주세요.";$("statusNote").textContent="보증금과 매출 회수 개수의 합은 실제 보유 개수를 넘을 수 없어요.";}
- else if(!salesClose.invalid && salesClose.register>0 && sales!==salesClose.cash){status.classList.add("bad");$("statusIcon").textContent="!";$("statusText").textContent="계산상 현금 매출과 회수 금액이 "+fmt(Math.abs(sales-salesClose.cash))+" 차이 나요.";$("statusNote").textContent="계산상 현금 매출 "+fmt(salesClose.cash)+" / 실제 회수 입력 "+fmt(sales)+" — 권종별 매출 회수 수량을 확인해 주세요.";}
- else{$("statusText").textContent="현금 분배가 계산됐어요.";$("statusNote").textContent="보증금과 당일 매출 회수분을 제외한 잔여 현금이 다음 날 준비금이에요.";}
- const salesGap=sales-salesClose.cash;
- return {actual,deposit,sales,remainQty,remain,invalid,salesClose,salesGap};
+ if(invalid){status.classList.add("bad");$("statusIcon").textContent="!";$("statusText").textContent="분배 개수를 확인해 주세요.";$("statusNote").textContent=exchangeOverdraw?"보증금으로 분리한 뒤 남은 권종보다 교환기에 넣은 개수가 많아요.":"보증금·교환·매출 회수 개수를 실제 보유 개수와 비교해 주세요.";}
+ else if(!salesClose.invalid && salesClose.register>0 && sales!==collectionTarget){status.classList.add("bad");$("statusIcon").textContent="!";$("statusText").textContent="보증금을 제외한 현금 매출과 회수 금액이 "+fmt(Math.abs(sales-collectionTarget))+" 차이 나요.";$("statusNote").textContent="보증금 제외 회수 목표 "+fmt(collectionTarget)+" / 실제 회수 입력 "+fmt(sales)+" — 권종별 매출 회수 수량을 확인해 주세요.";}
+ else{$("statusText").textContent="최종 레지 현금이 계산됐어요.";$("statusNote").textContent=exchangeEnabled?"현금 교환 내역까지 반영했어요.":"현금 교환 없이 회수 후 잔액을 그대로 표시했어요.";}
+ const salesGap=sales-collectionTarget;
+ return {actual,deposit,sales,exchangeIn,exchangeOut,afterDepositQty,afterExchangeQty,remainQty,remain,invalid,salesClose,collectionTarget,salesGap};
 }
 $("today").textContent=new Intl.DateTimeFormat("ja-JP",{year:"numeric",month:"2-digit",day:"2-digit",weekday:"short"}).format(new Date());
 renderOther();calculate();
