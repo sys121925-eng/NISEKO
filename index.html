@@ -238,6 +238,19 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
 .balance-details summary:after{content:"＋";float:right;color:#4b80ed;font-size:15px}
 .balance-details[open] summary:after{content:"−"}
 .balance-details .balance-steps{margin:0 0 12px}
+.deposit-kept{margin-top:9px;background:#eef4ff}
+.deposit-kept strong{color:#3978e8}
+.final-close-status{display:flex;align-items:center;gap:11px;padding:14px 15px;border-radius:15px;background:#eaf8f0;margin-top:13px}
+.final-close-status.warn{background:#eef4ff}
+.final-close-status.bad{background:#fff0f0}
+.final-close-icon{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:#d4f1e1;color:#159b62;font-weight:950;flex:none}
+.final-close-status.warn .final-close-icon{background:#dceaff;color:#3978e8}
+.final-close-status.bad .final-close-icon{background:#ffdddd;color:#df4b4b}
+.final-close-title{font-size:14px;font-weight:900;color:#159b62}
+.final-close-status.warn .final-close-title{color:#3978e8}
+.final-close-status.bad .final-close-title{color:#df4b4b}
+.final-close-note{font-size:11px;color:#7d8998;margin-top:3px;line-height:1.45}
+
 
 @media(max-width:430px){.collection-target strong{font-size:19px}.collection-target{padding:13px}.balance-steps{padding:10px 11px}}
 </style>
@@ -337,7 +350,15 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
   <div class="allochead remainhead"><span>권종</span><span>현재 잔여 개수</span><span>현재 잔여 금액</span></div>
   <div id="remainingRows"></div>
   <div class="sumrow"><span>다음 날 레지에 남는 현금</span><strong id="fRemain">¥0</strong></div>
-  <div class="note">교환하지 않은 날은 회수 후 잔액이 그대로 표시돼요. 교환한 날은 투입한 권종을 빼고 받은 권종을 더해 최종 레지 현금을 계산해요.</div>
+  <div class="sumrow deposit-kept"><span>별도 보관 보증금</span><strong id="finalDepositTotal">¥0</strong></div>
+  <div class="final-close-status" id="finalCloseStatus">
+   <div class="final-close-icon" id="finalCloseIcon">✓</div>
+   <div>
+    <div class="final-close-title" id="finalCloseTitle">준비금 확인 전</div>
+    <div class="final-close-note" id="finalCloseNote">다음 날 레지 준비금 ¥100,000과 비교해요.</div>
+   </div>
+  </div>
+  <div class="note">다음 날 레지 준비금 목표는 ¥100,000이에요. 보증금은 레지 현금과 분리해 별도로 보관해요.</div>
  </div>
  <div class="actions"><button type="button" id="back2">← 매출 마감</button></div>
 </section>
@@ -473,6 +494,7 @@ function calculate(){
  const invalid=remainQty.some(n=>n<0)||afterDepositQty.some(n=>n<0)||exchangeOverdraw||exchangeMismatch;
  $("actualTotal").textContent=fmt(actual);$("actualBottom").textContent=fmt(actual);$("topCashTotal").textContent=fmt(actual);
  $("depositTotal").textContent=fmt(deposit);$("salesCashTotal").textContent=fmt(sales);$("fRemain").textContent=fmt(remain);
+ $("finalDepositTotal").textContent=fmt(deposit);
  $("collectionCashTarget").textContent=fmt(collectionTarget);
  $("stepActual").textContent=fmt(actual);$("stepDeposit").textContent="− "+fmt(deposit);
  $("stepExchange").textContent=exchangeEnabled?("− "+fmt(exchangeIn)+" / + "+fmt(exchangeOut)):"¥0 (교환 안 함)";
@@ -492,6 +514,30 @@ function calculate(){
  if(invalid){status.classList.add("bad");$("statusIcon").textContent="!";$("statusText").textContent="분배 개수를 확인해 주세요.";$("statusNote").textContent=exchangeOverdraw?"보증금으로 분리한 뒤 남은 권종보다 교환기에 넣은 개수가 많아요.":"보증금·교환·매출 회수 개수를 실제 보유 개수와 비교해 주세요.";}
  else if(!salesClose.invalid && salesClose.register>0 && sales!==collectionTarget){status.classList.add("bad");$("statusIcon").textContent="!";$("statusText").textContent="보증금을 제외한 현금 매출과 회수 금액이 "+fmt(Math.abs(sales-collectionTarget))+" 차이 나요.";$("statusNote").textContent="보증금 제외 회수 목표 "+fmt(collectionTarget)+" / 실제 회수 입력 "+fmt(sales)+" — 권종별 매출 회수 수량을 확인해 주세요.";}
  else{$("statusText").textContent="최종 레지 현금이 계산됐어요.";$("statusNote").textContent=exchangeEnabled?"현금 교환 내역까지 반영했어요.":"현금 교환 없이 회수 후 잔액을 그대로 표시했어요.";}
+ const closeStatus=$("finalCloseStatus");
+ closeStatus.classList.remove("bad","warn");
+ if(invalid || salesClose.invalid){
+  closeStatus.classList.add("bad");
+  $("finalCloseIcon").textContent="!";
+  $("finalCloseTitle").textContent="입력 내용을 확인해 주세요";
+  $("finalCloseNote").textContent=salesClose.invalid
+   ?"카드 매출과 기타 결제 합계가 레지 총매출을 초과했어요."
+   :"보유 개수보다 보증금·교환·매출 회수 개수가 많거나 교환 금액이 일치하지 않아요.";
+ }else if(remain===100000){
+  $("finalCloseIcon").textContent="✓";
+  $("finalCloseTitle").textContent="마감 완료 · 준비금 차이 없음";
+  $("finalCloseNote").textContent="다음 날 레지에 ¥100,000이 정확히 남아요. 보증금 "+fmt(deposit)+"은 별도로 보관해요.";
+ }else if(remain>100000){
+  closeStatus.classList.add("warn");
+  $("finalCloseIcon").textContent="＋";
+  $("finalCloseTitle").textContent="준비금 초과 "+fmt(remain-100000);
+  $("finalCloseNote").textContent="다음 날 레지에 남길 ¥100,000을 제외하고 "+fmt(remain-100000)+"을 추가 회수해야 해요.";
+ }else{
+  closeStatus.classList.add("bad");
+  $("finalCloseIcon").textContent="!";
+  $("finalCloseTitle").textContent="준비금 부족 "+fmt(100000-remain);
+  $("finalCloseNote").textContent="다음 날 레지에 ¥100,000을 남기려면 "+fmt(100000-remain)+"이 더 필요해요. 회수 개수와 교환 내역을 확인해 주세요.";
+ }
  const salesGap=sales-collectionTarget;
  return {actual,deposit,sales,exchangeIn,exchangeOut,afterDepositQty,afterExchangeQty,remainQty,remain,invalid,salesClose,collectionTarget,salesGap};
 }
