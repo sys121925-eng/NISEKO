@@ -267,7 +267,6 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
 </section>
 <section class="top-summary-grid">
  <div class="tophero">
-
 <nav class="tabs">
   <button type="button" id="tab1" class="active">1. 현금 세기</button>
   <button type="button" id="tab2">2. 매출 마감</button>
@@ -285,6 +284,8 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
   <div class="toast" id="saveMessage"></div>
   <div id="recordList" hidden style="margin-top:14px">
     <div id="recordItems"></div>
+  </div>
+</div>
   </div>
 </div>
 
@@ -356,15 +357,8 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
   </div>
   <div class="allochead"><span>권종</span><span>회수 개수</span><span>금액</span><span>가능 개수</span></div>
   <div id="salesRows"></div>
-  
-<div class="actions">
-  <button type="button" id="back2">← 매출 마감</button>
-  <button type="button" class="primary" id="saveRecord">
-    💾 현재 마감 저장
-  </button>
-</div>
-</section>
-
+  <div class="sumrow"><span>회수 합계</span><strong id="salesCashTotal">¥0</strong></div>
+ </div>
  <div class="actions">
   <button type="button" id="back2">← 매출 마감</button>
   <button type="button" class="primary" id="saveRecord">
