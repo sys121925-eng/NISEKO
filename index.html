@@ -272,6 +272,17 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
 
 
 @media(max-width:430px){.collection-target strong{font-size:19px}.collection-target{padding:13px}.balance-steps{padding:10px 11px}}
+
+#globalToast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+  z-index:2147483647;display:none;max-width:calc(100vw - 36px);
+  padding:13px 20px;border-radius:14px;background:#202938;color:#fff;
+  font-size:14px;font-weight:800;line-height:1.5;text-align:center;
+  box-shadow:0 8px 28px rgba(0,0,0,.28);opacity:0;
+  transition:opacity .18s ease,transform .18s ease;pointer-events:none;
+}
+#globalToast.show{display:block;opacity:1;transform:translate(-50%,0)}
+
 </style>
 </head>
 <body>
@@ -448,6 +459,24 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
 "use strict";
 const DENOMS=[10000,5000,1000,500,100,50,10],$=id=>document.getElementById(id),fmt=n=>"¥"+Math.round(n).toLocaleString("ja-JP");
 const vals={actual:Array(7).fill(0),deposit:Array(7).fill(0),sales:Array(7).fill(0),exchangeIn:Array(7).fill(0),exchangeOut:Array(7).fill(0)};
+
+function showToast(message){
+ let toast=document.getElementById("globalToast");
+ if(!toast){
+  toast=document.createElement("div");
+  toast.id="globalToast";
+  toast.setAttribute("role","status");
+  toast.setAttribute("aria-live","polite");
+  document.body.appendChild(toast);
+ }
+ toast.textContent=message;
+ toast.classList.remove("show");
+ void toast.offsetWidth;
+ toast.classList.add("show");
+ clearTimeout(window.globalToastTimer);
+ window.globalToastTimer=setTimeout(()=>toast.classList.remove("show"),3000);
+}
+
 function rowHTML(type,i){
  const d=DENOMS[i];
  if(type==="actual")return `<div class="denomrow"><div class="denom">${fmt(d)}</div><input class="qty" data-type="actual" data-i="${i}" type="number" min="0" step="1" inputmode="numeric" placeholder="0" aria-label="${d}엔 실제 개수"><span class="cellmoney" id="actualAmount${i}">¥0</span></div>`;
@@ -636,14 +665,10 @@ $("saveRecord").onclick = async () => {
       throw new Error(data.error || "저장 실패");
     }
 
-    $("saveMessage").textContent = "저장 완료! 새 기록 #" + data.id;
-    window.clearTimeout(window.saveMessageTimer);
-    window.saveMessageTimer = window.setTimeout(() => {
-      $("saveMessage").textContent = "";
-    }, 3000);
+    showToast("저장 완료");
     await loadRecords();
   } catch (error) {
-    $("saveMessage").textContent = "저장 실패: " + error.message;
+    showToast("저장 실패: " + error.message);
   } finally {
     button.disabled = false;
   }
