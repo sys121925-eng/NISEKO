@@ -526,31 +526,23 @@ function calculate(){
  if(invalid){status.classList.add("bad");$("statusIcon").textContent="!";$("statusText").textContent="분배 개수를 확인해 주세요.";$("statusNote").textContent=exchangeOverdraw?"교환 투입 개수를 확인해 주세요.":"보증금·교환·회수 개수를 실제 개수와 비교해 주세요.";}
  else if(!salesClose.invalid && salesClose.register>0 && sales!==collectionTarget){status.classList.add("bad");$("statusIcon").textContent="!";$("statusText").textContent="보증금을 제외한 현금 매출과 회수 금액이 "+fmt(Math.abs(sales-collectionTarget))+" 차이 나요.";$("statusNote").textContent="회수 목표 "+fmt(collectionTarget)+" / 실제 회수 입력 "+fmt(sales)+" — 권종별 매출 회수 수량을 확인해 주세요.";}
  else{$("statusText").textContent="최종 레지 현금이 계산됐어요.";$("statusNote").textContent=exchangeEnabled?"현금 교환 내역까지 반영했어요.":"현금 교환 없이 회수 후 잔액을 그대로 표시했어요.";}
- const closeStatus=$("status");
- closeStatus.classList.remove("bad");
- if(invalid || salesClose.invalid){
-  closeStatus.classList.add("bad");
-  $("statusIcon").textContent="!";
-  $("statusText").textContent="입력 확인 필요";
-  $("statusNote").textContent=salesClose.invalid
-   ?"매출 금액을 확인해 주세요."
-   :"권종별 개수와 교환 금액을 확인해 주세요.";
- }else if(remain===100000){
-  $("statusText").textContent="마감 완료";
-  $("statusNote").textContent="준비금 ¥100,000 일치";
- }else if(remain>100000){
-  closeStatus.classList.add("bad");
-  $("statusIcon").textContent="＋";
-  $("statusText").textContent="초과 회수 필요";
-  $("statusNote").textContent="초과 금액 "+fmt(remain-100000);
- }else{
-  closeStatus.classList.add("bad");
-  $("statusIcon").textContent="!";
-  $("statusText").textContent="회수 부족";
-  $("statusNote").textContent="부족 금액 "+fmt(100000-remain);
- }
- const salesGap=sales-collectionTarget;
- return {actual,deposit,sales,exchangeIn,exchangeOut,afterDepositQty,afterExchangeQty,remainQty,remain,invalid,salesClose,collectionTarget,salesGap};
+ const salesGap = sales - collectionTarget;
+
+return {
+  actual,
+  deposit,
+  sales,
+  exchangeIn,
+  exchangeOut,
+  afterDepositQty,
+  afterExchangeQty,
+  remainQty,
+  remain,
+  invalid,
+  salesClose,
+  collectionTarget,
+  salesGap
+};
 }
 // ===== 마감 기록 저장 기능 =====
 
