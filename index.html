@@ -758,8 +758,7 @@ async function loadRecord(id) {
     }
 
     restoreFormData(record.data);
-    $("saveMessage").textContent =
-      "기록 #" + id + " 불러오기 완료. 다시 저장하면 새 기록으로 추가됩니다.";
+    showToast("불러오기 완료");
 
   } catch (error) {
     alert("불러오기 실패: " + error.message);
@@ -781,7 +780,7 @@ async function deleteRecord(id) {
       throw new Error("삭제 실패");
     }
 
-    $("saveMessage").textContent = "기록 #" + id + " 삭제 완료";
+    showToast("삭제 완료");
     await loadRecords();
 
   } catch (error) {
