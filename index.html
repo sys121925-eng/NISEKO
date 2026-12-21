@@ -276,7 +276,27 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
   <div class="top-sales-caption">오늘 현금 매출</div>
  </div>
 </section>
-<nav class="tabs"><button type="button" id="tab1" class="active">1. 현금 세기</button><button type="button" id="tab2">2. 매출 마감</button><button type="button" id="tab3">3. 현금 분배</button></nav>
+<nav class="tabs"><div class="card" id="saveCard">
+  <div class="cardhead">
+    <strong>💾 마감 기록</strong>
+    <span class="hint">수동 저장</span>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="primary" id="saveRecord">
+      💾 현재 마감 저장
+    </button>
+    <button type="button" id="toggleRecords">
+      📋 저장 목록
+    </button>
+  </div>
+
+  <div class="toast" id="saveMessage"></div>
+
+  <div id="recordList" hidden style="margin-top:14px">
+    <div id="recordItems"></div>
+  </div>
+</div><button type="button" id="tab1" class="active">1. 현금 세기</button><button type="button" id="tab2">2. 매출 마감</button><button type="button" id="tab3">3. 현금 분배</button></nav>
 
 <section class="page active" id="page1">
  <div class="card">
@@ -531,6 +551,206 @@ function calculate(){
  }
  const salesGap=sales-collectionTarget;
  return {actual,deposit,sales,exchangeIn,exchangeOut,afterDepositQty,afterExchangeQty,remainQty,remain,invalid,salesClose,collectionTarget,salesGap};
+}
+// ===== 마감 기록 저장 기능 =====
+
+function getFormData() {
+  return {
+    vals: JSON.parse(JSON.stringify(vals)),
+    registerSales: $("registerSales").value,
+    cardSales: $("cardSales").value,
+    otherPayments: JSON.parse(JSON.stringify(otherPayments)),
+    exchangeEnabled: $("exchangeEnabled").checked
+  };
+}
+
+function restoreFormData(data) {
+  if (!data || !data.vals) {
+    alert("저장된 데이터 형식이 올바르지 않습니다.");
+    return;
+  }
+
+  Object.keys(vals).forEach(type => {
+    if (Array.isArray(data.vals[type])) {
+      vals[type] = data.vals[type].slice();
+    }
+  });
+
+  $("registerSales").value = data.registerSales ?? "";
+  $("cardSales").value = data.cardSales ?? "";
+
+  otherPayments = Array.isArray(data.otherPayments)
+    ? data.otherPayments
+    : [{ name: "룸 차지", amount: 0 }];
+
+  $("exchangeEnabled").checked = !!data.exchangeEnabled;
+  $("exchangePanel").hidden = !data.exchangeEnabled;
+
+  document.querySelectorAll("[data-type]").forEach(input => {
+    const type = input.dataset.type;
+    const i = Number(input.dataset.i);
+    input.value = vals[type][i] || "";
+  });
+
+  document.querySelectorAll("[data-exchange]").forEach(input => {
+    const type = input.dataset.exchange;
+    const i = Number(input.dataset.i);
+    input.value = vals[type][i] || "";
+  });
+
+  renderOther();
+  calculate();
+
+  nav(1);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// 새 기록 저장
+$("saveRecord").onclick = async () => {
+  const button = $("saveRecord");
+  button.disabled = true;
+
+  try {
+    const result = calculate();
+
+    const response = await fetch("/api/records", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        data: getFormData(),
+        totalCash: result.actual,
+        totalSales: result.salesClose.cash
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "저장 실패");
+    }
+
+    $("saveMessage").textContent = "저장 완료! 새 기록 #" + data.id;
+    await loadRecords();
+  } catch (error) {
+    $("saveMessage").textContent = "저장 실패: " + error.message;
+  } finally {
+    button.disabled = false;
+  }
+};
+
+// 저장 목록 열기
+$("toggleRecords").onclick = async () => {
+  const list = $("recordList");
+  list.hidden = !list.hidden;
+
+  if (!list.hidden) {
+    await loadRecords();
+  }
+};
+
+// 저장 목록 불러오기
+async function loadRecords() {
+  const container = $("recordItems");
+  container.innerHTML = "불러오는 중...";
+
+  try {
+    const response = await fetch("/api/records");
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || "목록 조회 실패");
+    }
+
+    if (!result.records.length) {
+      container.innerHTML = "저장된 기록이 없습니다.";
+      return;
+    }
+
+    container.innerHTML = result.records.map(record => {
+      const date = new Date(record.created_at);
+      const dateText = date.toLocaleString("ja-JP", {
+        timeZone: "Asia/Tokyo",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+
+      return `
+        <div style="border-top:1px solid #e9edf2;padding:13px 0">
+          <strong>${dateText}</strong>
+          <div style="font-size:12px;color:#7c8aa0;margin:6px 0">
+            현금 ¥${Number(record.total_cash).toLocaleString("ja-JP")}
+            · 매출 ¥${Number(record.total_sales).toLocaleString("ja-JP")}
+          </div>
+          <div class="actions">
+            <button type="button"
+              data-load="${record.id}">불러오기</button>
+            <button type="button"
+              data-delete="${record.id}">삭제</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    container.querySelectorAll("[data-load]").forEach(button => {
+      button.onclick = () => loadRecord(button.dataset.load);
+    });
+
+    container.querySelectorAll("[data-delete]").forEach(button => {
+      button.onclick = () => deleteRecord(button.dataset.delete);
+    });
+
+  } catch (error) {
+    container.textContent = "목록 조회 실패: " + error.message;
+  }
+}
+
+// 개별 기록 불러오기
+async function loadRecord(id) {
+  if (!confirm("이 기록을 불러올까요? 현재 입력 내용은 바뀝니다.")) {
+    return;
+  }
+
+  try {
+    const response = await fetch("/api/records/" + id);
+    const record = await response.json();
+
+    if (!response.ok) {
+      throw new Error(record.error || "불러오기 실패");
+    }
+
+    restoreFormData(record.data);
+    $("saveMessage").textContent =
+      "기록 #" + id + " 불러오기 완료. 다시 저장하면 새 기록으로 추가됩니다.";
+
+  } catch (error) {
+    alert("불러오기 실패: " + error.message);
+  }
+}
+
+// 개별 기록 삭제
+async function deleteRecord(id) {
+  if (!confirm("이 기록을 정말 삭제할까요?")) {
+    return;
+  }
+
+  try {
+    const response = await fetch("/api/records/" + id, {
+      method: "DELETE"
+    });
+
+    if (!response.ok) {
+      throw new Error("삭제 실패");
+    }
+
+    $("saveMessage").textContent = "기록 #" + id + " 삭제 완료";
+    await loadRecords();
+
+  } catch (error) {
+    alert("삭제 실패: " + error.message);
+  }
 }
 $("today").textContent=new Intl.DateTimeFormat("ja-JP",{year:"numeric",month:"2-digit",day:"2-digit",weekday:"short"}).format(new Date());
 renderOther();calculate();
