@@ -267,16 +267,7 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
 </section>
 <section class="top-summary-grid">
  <div class="tophero">
-  <div class="tophero-label">현재 현금</div>
-  <div class="tophero-amount" id="topCashTotal">¥0</div>
- </div>
- <div class="top-sales-card">
-  <div class="top-sales-label">오늘 매출</div>
-  <div class="top-sales-amount" id="topSalesCash">¥0</div>
-  <div class="top-sales-caption">오늘 현금 매출</div>
- </div>
-</section>
-
+ 
 <nav class="tabs">
   <button type="button" id="tab1" class="active">1. 현금 세기</button>
   <button type="button" id="tab2">2. 매출 마감</button>
@@ -286,6 +277,18 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
 <div class="card" id="saveCard">
   <div class="cardhead">
     <strong>📋 마감 기록</strong>
+    <span class="hint">저장 기록 확인</span>
+  </div>
+  <button type="button" id="toggleRecords" class="primary"
+    style="width:100%">
+    📋 저장 목록
+  </button>
+  <div class="toast" id="saveMessage"></div>
+  <div id="recordList" hidden style="margin-top:14px">
+    <div id="recordItems"></div>
+  </div>
+</div>
+
     <span class="hint">저장 기록 확인</span>
   </div>
   <div class="actions">
@@ -374,19 +377,23 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
   <div class="note">다음 날 레지 준비금 목표는 ¥100,000이에요. 보증금은 레지 현금과 분리해 별도로 보관해요.</div>
  </div>
  <div class="actions"><button type="button" id="back2">← 매출 마감</button></div>
- <div class="card">
-   <div class="cardhead">
-     <strong>💾 오늘 마감 저장</strong>
-     <span class="hint">수동 저장</span>
-   </div>
-   <button
-     type="button"
-     class="primary"
-     id="saveRecord"
-     style="width:100%;height:52px;border:0;border-radius:13px;background:#4b80ed;color:white;font-weight:850;font-size:15px">
-     💾 현재 마감 저장
-   </button>
- </div>
+
+<div class="actions">
+  <button type="button" id="back2">← 매출 마감</button>
+</div>
+
+<div class="card">
+  <div class="cardhead">
+    <strong>💾 오늘 마감 저장</strong>
+    <span class="hint">수동 저장</span>
+  </div>
+  <button type="button" class="primary" id="saveRecord"
+    style="width:100%;height:52px;border:0;border-radius:13px;background:#4b80ed;color:white;font-weight:850;font-size:15px">
+    💾 현재 마감 저장
+  </button>
+</div>
+</section>
+
 
 </section>
 
