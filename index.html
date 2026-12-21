@@ -67,6 +67,14 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
 .actions button{height:48px;border:0;border-radius:13px;padding:0 15px;background:#e8edf5;color:#5f6b79;font-size:13px;font-weight:850}
 .actions .primary{flex:1;background:var(--blue);color:#fff;box-shadow:0 3px 9px #4b80ed25}
 .toast{text-align:center;min-height:18px;padding-top:7px;font-size:11px;color:var(--blue);font-weight:750}
+.record-card{padding:15px 18px;margin-bottom:16px}
+.record-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.record-toolbar strong{display:block;font-size:14px;font-weight:900}
+.record-toolbar .hint{margin-top:4px;white-space:normal}
+.record-toolbar button{height:40px;flex:none;border:0;border-radius:11px;padding:0 13px;background:#eaf2ff;color:#3978e8;font-size:12px;font-weight:850}
+.close-actions{align-items:stretch}
+.close-actions button{min-width:0}
+.close-actions .primary{flex:1}
 .printonly{display:none}
 @media(max-width:600px){
  .app{padding:17px 18px 34px}
@@ -82,6 +90,10 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
  .cellmoney{font-size:13px}
  .sumrow{padding:14px 15px;margin-top:14px}
  .sumrow strong{font-size:18px}
+ .record-card{padding:14px 15px}
+ .record-toolbar button{height:38px;padding:0 11px;font-size:11px}
+ .close-actions{gap:7px}
+ .close-actions button{padding:0 11px;font-size:12px}
  .allochead,.allocrow{grid-template-columns:82px 1fr 1fr 1fr;gap:6px}
  .deposithead,.depositrow,.remainhead,.remainrow{grid-template-columns:82px 1fr 1fr}
  .allocrow{padding:9px 0}
@@ -267,40 +279,34 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
 </section>
 <section class="top-summary-grid">
  <div class="tophero">
-<nav class="tabs">
+  <div class="tophero-label">현재 현금</div>
+  <div class="tophero-amount" id="topCashTotal">¥0</div>
+ </div>
+ <div class="top-sales-card">
+  <div class="top-sales-label">오늘 매출</div>
+  <div class="top-sales-amount" id="topSalesCash">¥0</div>
+  <div class="top-sales-caption">오늘 현금 매출</div>
+ </div>
+</section>
+<nav class="tabs" aria-label="마감 단계">
   <button type="button" id="tab1" class="active">1. 현금 세기</button>
   <button type="button" id="tab2">2. 매출 마감</button>
   <button type="button" id="tab3">3. 현금 분배</button>
 </nav>
 
-<div class="card" id="saveCard">
-  <div class="cardhead">
-    <strong>📋 마감 기록</strong>
-    <span class="hint">저장 기록 확인</span>
+<section class="card record-card" id="saveCard">
+  <div class="record-toolbar">
+    <div>
+      <strong>💾 마감 기록</strong>
+      <div class="hint">저장한 마감 내역을 확인할 수 있어요.</div>
+    </div>
+    <button type="button" id="toggleRecords">📋 저장 목록</button>
   </div>
-  <button type="button" id="toggleRecords">
-    📋 저장 목록
-  </button>
-  <div class="toast" id="saveMessage"></div>
+  <div class="toast" id="saveMessage" role="status" aria-live="polite"></div>
   <div id="recordList" hidden style="margin-top:14px">
     <div id="recordItems"></div>
   </div>
-</div>
-  </div>
-</div>
-
-    <span class="hint">저장 기록 확인</span>
-  </div>
-  <div class="actions">
-    <button type="button" id="toggleRecords" class="primary">
-      📋 저장 목록
-    </button>
-  </div>
-  <div class="toast" id="saveMessage"></div>
-  <div id="recordList" hidden style="margin-top:14px">
-    <div id="recordItems"></div>
-  </div>
-</div>
+</section>
 
 <section class="page active" id="page1">
  <div class="card">
@@ -359,13 +365,8 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
   <div id="salesRows"></div>
   <div class="sumrow"><span>회수 합계</span><strong id="salesCashTotal">¥0</strong></div>
  </div>
- <div class="actions">
-  <button type="button" id="back2">← 매출 마감</button>
-  <button type="button" class="primary" id="saveRecord">
-    💾 현재 마감 저장
-  </button>
-</div>
-</section>
+ <div class="card">
+  <div class="cardhead"><strong>④ 최종 잔액</strong><span class="hint">교환 후 매출 회수까지 반영</span></div>
   <details class="balance-details">
    <summary>현금 계산 내역 보기</summary>
    <div class="balance-steps">
@@ -381,25 +382,10 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
   <div class="sumrow deposit-kept"><span>보관 보증금</span><strong id="finalDepositTotal">¥0</strong></div>
   <div class="note">다음 날 레지 준비금 목표는 ¥100,000이에요. 보증금은 레지 현금과 분리해 별도로 보관해요.</div>
  </div>
- <div class="actions"><button type="button" id="back2">← 매출 마감</button></div>
-
-<div class="actions">
+ <div class="actions close-actions">
   <button type="button" id="back2">← 매출 마감</button>
-</div>
-
-<div class="card">
-  <div class="cardhead">
-    <strong>💾 오늘 마감 저장</strong>
-    <span class="hint">수동 저장</span>
-  </div>
-  <button type="button" class="primary" id="saveRecord"
-    style="width:100%;height:52px;border:0;border-radius:13px;background:#4b80ed;color:white;font-weight:850;font-size:15px">
-    💾 현재 마감 저장
-  </button>
-</div>
-</section>
-
-
+  <button type="button" class="primary" id="saveRecord">💾 현재 마감 저장</button>
+ </div>
 </section>
 
 <section class="page" id="page2">
@@ -575,39 +561,36 @@ function getFormData() {
     cardSales: $("cardSales").value,
     otherPayments: JSON.parse(JSON.stringify(otherPayments)),
     exchangeEnabled: $("exchangeEnabled").checked
-// 새 기록 저장
-$("saveRecord").onclick = async () => {
-  const button = $("saveRecord");
-  button.disabled = true;
-  $("saveMessage").textContent = "저장 중...";
+  };
+}
 
-  try {
-    const response = await fetch("/api/records", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        data: getFormData(),
-        totalCash: totals(vals.actual),
-        totalSales: salesTotals().cash
-      })
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.error || "저장 실패");
-    }
-
-    $("saveMessage").textContent = "저장되었습니다.";
-    await loadRecords();
-
-  } catch (error) {
-    $("saveMessage").textContent =
-      "저장 실패: " + error.message;
-  } finally {
-    button.disabled = false;
+function restoreFormData(data) {
+  if (!data || !data.vals) {
+    alert("저장된 데이터 형식이 올바르지 않습니다.");
+    return;
   }
-};
+
+  Object.keys(vals).forEach(type => {
+    if (Array.isArray(data.vals[type])) {
+      vals[type] = data.vals[type].slice();
+    }
+  });
+
+  $("registerSales").value = data.registerSales ?? "";
+  $("cardSales").value = data.cardSales ?? "";
+
+  otherPayments = Array.isArray(data.otherPayments)
+    ? data.otherPayments
+    : [{ name: "룸 차지", amount: 0 }];
+
+  $("exchangeEnabled").checked = !!data.exchangeEnabled;
+  $("exchangePanel").hidden = !data.exchangeEnabled;
+
+  document.querySelectorAll("[data-type]").forEach(input => {
+    const type = input.dataset.type;
+    const i = Number(input.dataset.i);
+    input.value = vals[type][i] || "";
+  });
 
   document.querySelectorAll("[data-exchange]").forEach(input => {
     const type = input.dataset.exchange;
