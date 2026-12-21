@@ -1,8 +1,14 @@
-
 {
   "name": "sparkling-river-10c3",
   "compatibility_date": "2026-12-16",
   "assets": {
     "directory": "./"
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "niseko-database",
+      "database_id": "3f2b4e48-a53a-421d-8277-6a33531f3681"
+    }
+  ]
 }
