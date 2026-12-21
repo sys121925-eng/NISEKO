@@ -267,7 +267,6 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
 </section>
 <section class="top-summary-grid">
  <div class="tophero">
- 
 <nav class="tabs">
   <button type="button" id="tab1" class="active">1. 현금 세기</button>
   <button type="button" id="tab2">2. 매출 마감</button>
@@ -279,13 +278,14 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
     <strong>📋 마감 기록</strong>
     <span class="hint">저장 기록 확인</span>
   </div>
-  <button type="button" id="toggleRecords" class="primary"
-    style="width:100%">
+  <button type="button" id="toggleRecords">
     📋 저장 목록
   </button>
   <div class="toast" id="saveMessage"></div>
   <div id="recordList" hidden style="margin-top:14px">
     <div id="recordItems"></div>
+  </div>
+</div>
   </div>
 </div>
 
@@ -359,8 +359,13 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
   <div id="salesRows"></div>
   <div class="sumrow"><span>회수 합계</span><strong id="salesCashTotal">¥0</strong></div>
  </div>
- <div class="card">
-  <div class="cardhead"><strong>④ 최종 잔액</strong><span class="hint">교환 후 매출 회수까지 반영</span></div>
+ <div class="actions">
+  <button type="button" id="back2">← 매출 마감</button>
+  <button type="button" class="primary" id="saveRecord">
+    💾 현재 마감 저장
+  </button>
+</div>
+</section>
   <details class="balance-details">
    <summary>현금 계산 내역 보기</summary>
    <div class="balance-steps">
@@ -570,36 +575,39 @@ function getFormData() {
     cardSales: $("cardSales").value,
     otherPayments: JSON.parse(JSON.stringify(otherPayments)),
     exchangeEnabled: $("exchangeEnabled").checked
-  };
-}
+// 새 기록 저장
+$("saveRecord").onclick = async () => {
+  const button = $("saveRecord");
+  button.disabled = true;
+  $("saveMessage").textContent = "저장 중...";
 
-function restoreFormData(data) {
-  if (!data || !data.vals) {
-    alert("저장된 데이터 형식이 올바르지 않습니다.");
-    return;
-  }
+  try {
+    const response = await fetch("/api/records", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        data: getFormData(),
+        totalCash: totals(vals.actual),
+        totalSales: salesTotals().cash
+      })
+    });
 
-  Object.keys(vals).forEach(type => {
-    if (Array.isArray(data.vals[type])) {
-      vals[type] = data.vals[type].slice();
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "저장 실패");
     }
-  });
 
-  $("registerSales").value = data.registerSales ?? "";
-  $("cardSales").value = data.cardSales ?? "";
+    $("saveMessage").textContent = "저장되었습니다.";
+    await loadRecords();
 
-  otherPayments = Array.isArray(data.otherPayments)
-    ? data.otherPayments
-    : [{ name: "룸 차지", amount: 0 }];
-
-  $("exchangeEnabled").checked = !!data.exchangeEnabled;
-  $("exchangePanel").hidden = !data.exchangeEnabled;
-
-  document.querySelectorAll("[data-type]").forEach(input => {
-    const type = input.dataset.type;
-    const i = Number(input.dataset.i);
-    input.value = vals[type][i] || "";
-  });
+  } catch (error) {
+    $("saveMessage").textContent =
+      "저장 실패: " + error.message;
+  } finally {
+    button.disabled = false;
+  }
+};
 
   document.querySelectorAll("[data-exchange]").forEach(input => {
     const type = input.dataset.exchange;
