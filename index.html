@@ -66,6 +66,12 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
 .actions{display:flex;gap:8px;margin-top:15px}
 .actions button{height:48px;border:0;border-radius:13px;padding:0 15px;background:#e8edf5;color:#5f6b79;font-size:13px;font-weight:850}
 .actions .primary{flex:1;background:var(--blue);color:#fff;box-shadow:0 3px 9px #4b80ed25}
+.exchange-accordion-toggle{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0;border:0;background:transparent;text-align:left;cursor:pointer;margin:0 0 0}
+.exchange-accordion-toggle>span:first-child{display:flex;flex-direction:column;gap:4px}
+.exchange-accordion-toggle strong{font-size:17px;font-weight:900;letter-spacing:-.4px;color:var(--ink)}
+.exchange-accordion-toggle small{font-size:11px;color:var(--muted);font-weight:750}
+.exchange-chevron{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#f1f4f8;color:#687586;font-size:20px;font-weight:800;flex:none}
+#exchangeAccordionContent{margin-top:16px}
 .toast{
   position:fixed;left:50%;bottom:24px;transform:translateX(-50%);
   z-index:9999;width:max-content;max-width:calc(100vw - 32px);
@@ -340,18 +346,27 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
 
 <section class="page" id="page3">
  <div class="card">
-  <div class="cardhead"><strong>① 보증금</strong><span class="hint">보관할 개수</span></div>
-  <div class="allochead deposithead"><span>권종</span><span>개수</span><span>금액</span></div>
-  <div id="depositRows"></div>
-  <div class="sumrow"><span>보증금 합계</span><strong id="depositTotal">¥0</strong></div>
+  <button class="exchange-accordion-toggle" type="button" id="depositAccordionToggle" aria-expanded="false" aria-controls="depositAccordionContent">
+   <span><strong>① 보증금</strong><small>보관할 개수 입력</small></span>
+   <span class="exchange-chevron" id="depositChevron">＋</span>
+  </button>
+  <div id="depositAccordionContent" hidden>
+   <div class="allochead deposithead"><span>권종</span><span>개수</span><span>금액</span></div>
+   <div id="depositRows"></div>
+   <div class="sumrow"><span>보증금 합계</span><strong id="depositTotal">¥0</strong></div>
+  </div>
  </div>
  <div class="card">
-  <div class="cardhead"><strong>② 현금 교환</strong><span class="hint">필요한 날에만 사용</span></div>
-  <label class="exchange-toggle" for="exchangeEnabled">
-   <span><strong>현금 교환 여부</strong><small>교환하지 않았다면 켜지 않아도 돼요.</small></span>
-   <input id="exchangeEnabled" type="checkbox">
-  </label>
-  <div id="exchangePanel" hidden>
+  <button class="exchange-accordion-toggle" type="button" id="exchangeAccordionToggle" aria-expanded="false" aria-controls="exchangeAccordionContent">
+   <span><strong>② 현금 교환</strong><small>필요한 날에만 사용</small></span>
+   <span class="exchange-chevron" id="exchangeChevron">＋</span>
+  </button>
+  <div id="exchangeAccordionContent" hidden>
+   <label class="exchange-toggle" for="exchangeEnabled">
+    <span><strong>현금 교환 여부</strong><small>교환하지 않았다면 켜지 않아도 돼요.</small></span>
+    <input id="exchangeEnabled" type="checkbox">
+   </label>
+   <div id="exchangePanel" hidden>
    <div class="exchange-help">교환기에 넣은 지폐와 받은 지폐를 각각 입력해 주세요. 교환 전후 금액은 같아야 해요.</div>
    <div class="exchange-columns">
     <div class="exchange-box">
@@ -371,6 +386,7 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
     <strong id="exchangeCheckText">교환 금액을 입력해 주세요.</strong>
     <span id="exchangeCheckNote">투입 금액과 수령 금액이 같아야 해요.</span>
    </div>
+  </div>
   </div>
  </div>
  <div class="card">
@@ -410,15 +426,17 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
  <div class="card">
   <div class="cardhead"><strong>② 매출 입력</strong><span class="hint">레지 매출 내역 입력</span></div>
   <label class="sectionlabel" for="registerSales">총매출</label>
-  <input class="fieldinput" id="registerSales" type="number" min="0" step="1" inputmode="numeric" placeholder="0" style="height:48px;text-align:right;padding:0 14px;font-size:18px">
+  <input class="fieldinput" id="registerSales" type="text" inputmode="numeric" placeholder="0" style="height:48px;text-align:right;padding:0 14px;font-size:18px">
   <label class="sectionlabel" for="cardSales" style="display:block;margin-top:15px">카드</label>
-  <input class="fieldinput" id="cardSales" type="number" min="0" step="1" inputmode="numeric" placeholder="0" style="height:48px;text-align:right;padding:0 14px;font-size:18px">
+  <input class="fieldinput" id="cardSales" type="text" inputmode="numeric" placeholder="0" style="height:48px;text-align:right;padding:0 14px;font-size:18px">
  </div>
  <div class="card">
-  <div class="cardhead"><strong>기타</strong><span class="hint">룸 차지 · 교환권 · 쿠폰 등</span></div>
-  <div id="otherPaymentRows"></div>
-  <button type="button" id="addOther" style="width:100%;height:42px;border:1px dashed #b8c9df;border-radius:11px;background:#f5f9ff;color:#2674d9;font-weight:850;font-size:12px">＋ 항목 추가</button>
-  <div class="sumrow"><span>기타 합계</span><strong id="otherTotal">¥0</strong></div>
+  <details class="formula-details other-details">
+   <summary><span>기타</span><span class="hint" style="float:none;margin-left:8px">룸 차지 · 교환권 · 쿠폰 등</span></summary>
+   <div id="otherPaymentRows"></div>
+   <button type="button" id="addOther" style="width:100%;height:42px;border:1px dashed #b8c9df;border-radius:11px;background:#f5f9ff;color:#2674d9;font-weight:850;font-size:12px">＋ 항목 추가</button>
+   <div class="sumrow"><span>기타 합계</span><strong id="otherTotal">¥0</strong></div>
+  </details>
  </div>
  <div class="card">
   <div class="cardhead"><strong>현금 계산</strong><span class="hint">자동 계산</span></div>
@@ -494,6 +512,20 @@ function exchangeRows(type){
 }
 $("exchangeInRows").innerHTML=exchangeRows("exchangeIn");
 $("exchangeOutRows").innerHTML=exchangeRows("exchangeOut");
+$("depositAccordionToggle").addEventListener("click",()=>{
+ const content=$("depositAccordionContent");
+ const expanded=content.hidden;
+ content.hidden=!expanded;
+ $("depositAccordionToggle").setAttribute("aria-expanded",String(expanded));
+ $("depositChevron").textContent=expanded?"−":"＋";
+});
+$("exchangeAccordionToggle").addEventListener("click",()=>{
+ const content=$("exchangeAccordionContent");
+ const expanded=content.hidden;
+ content.hidden=!expanded;
+ $("exchangeAccordionToggle").setAttribute("aria-expanded",String(expanded));
+ $("exchangeChevron").textContent=expanded?"−":"＋";
+});
 $("exchangeEnabled").addEventListener("change",()=>{$("exchangePanel").hidden=!$("exchangeEnabled").checked;calculate();});
 document.querySelectorAll("[data-exchange]").forEach(input=>input.addEventListener("input",()=>{
  const t=input.dataset.exchange,i=Number(input.dataset.i),v=input.value.trim()===""?0:Number(input.value);
@@ -512,8 +544,20 @@ function renderOther(){
  document.querySelectorAll(".remove-other").forEach(el=>el.addEventListener("click",()=>{if(otherPayments.length>1){otherPayments.splice(+el.dataset.i,1);}else{otherPayments[0]={name:"",amount:0};}renderOther();calculate();}));
 }
 $("addOther").onclick=()=>{otherPayments.push({name:"",amount:0});renderOther();};
-$("registerSales").addEventListener("input",calculate);$("cardSales").addEventListener("input",calculate);
-function salesTotals(){const register=Math.max(0,Number($("registerSales").value)||0),card=Math.max(0,Number($("cardSales").value)||0),other=otherPayments.reduce((s,x)=>s+(Number(x.amount)||0),0);return {register,card,other,cash:register-card-other,invalid:card+other>register};}
+function numericValue(value){return Number(String(value??"").replace(/[^0-9]/g,""))||0;}
+function formatSalesInput(el){
+ const start=el.selectionStart??el.value.length;
+ const digitsBefore=el.value.slice(0,start).replace(/\D/g,"").length;
+ const digits=el.value.replace(/\D/g,"");
+ const formatted=digits?Number(digits).toLocaleString("ja-JP"):"";
+ el.value=formatted;
+ let pos=0,count=0;
+ while(pos<formatted.length&&count<digitsBefore){if(/\d/.test(formatted[pos]))count++;pos++;}
+ try{el.setSelectionRange(pos,pos);}catch(e){}
+ calculate();
+}
+["registerSales","cardSales"].forEach(id=>{const el=$(id);el.addEventListener("input",()=>formatSalesInput(el));});
+function salesTotals(){const register=numericValue($("registerSales").value),card=numericValue($("cardSales").value),other=otherPayments.reduce((s,x)=>s+(Number(x.amount)||0),0);return {register,card,other,cash:register-card-other,invalid:card+other>register};}
 function calculateSalesUI(){
  const x=salesTotals();$("otherTotal").textContent=fmt(x.other);$("calcRegister").textContent=fmt(x.register);$("calcCard").textContent="− "+fmt(x.card);$("calcOther").textContent="− "+fmt(x.other);$("calcCashSales").textContent=fmt(x.cash);
  const box=$("salesStatus");box.classList.toggle("bad",x.invalid);$("salesStatusIcon").textContent=x.invalid?"!":"✓";
@@ -614,6 +658,7 @@ function restoreFormData(data) {
 
   $("registerSales").value = data.registerSales ?? "";
   $("cardSales").value = data.cardSales ?? "";
+  ["registerSales", "cardSales"].forEach(id => { const el = $(id); const digits = el.value.replace(/\D/g, ""); el.value = digits ? Number(digits).toLocaleString("ja-JP") : ""; });
 
   otherPayments = Array.isArray(data.otherPayments)
     ? data.otherPayments
