@@ -458,10 +458,6 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
    <div class="result-metric"><span>예상 레지 현금</span><strong id="resultExpectedCash">¥100,000</strong></div>
   </div>
   <div class="result-float"><span>기본 준비금</span><strong>¥100,000</strong></div>
-  <div class="result-check" id="resultCheck">
-   <div class="result-check-icon" id="resultCheckIcon">✓</div>
-   <div><div class="result-check-title" id="resultCheckTitle">준비금 차이 없음</div><div class="result-check-note" id="resultCheckNote">현재 현금과 예상 레지 현금을 비교해요.</div></div>
-  </div>
   <div class="note">예상 레지 현금은 오늘 현금 매출에 기본 준비금 100,000엔을 더한 금액이에요.</div>
  </div>
  <div class="actions"><button type="button" id="back1">← 현금 세기</button><button type="button" class="primary" id="next3">다음 · 현금 분배하기 →</button></div>
@@ -475,8 +471,8 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
 <script>
 (function(){
 "use strict";
-const DENOMS=[10000,5000,1000,500,100,50,10],$=id=>document.getElementById(id),fmt=n=>"¥"+Math.round(n).toLocaleString("ja-JP");
-const vals={actual:Array(7).fill(0),deposit:Array(7).fill(0),sales:Array(7).fill(0),exchangeIn:Array(7).fill(0),exchangeOut:Array(7).fill(0)};
+const DENOMS=[10000,5000,1000,500,100,50,10,5,1],$=id=>document.getElementById(id),fmt=n=>"¥"+Math.round(n).toLocaleString("ja-JP");
+const vals={actual:Array(DENOMS.length).fill(0),deposit:Array(DENOMS.length).fill(0),sales:Array(DENOMS.length).fill(0),exchangeIn:Array(DENOMS.length).fill(0),exchangeOut:Array(DENOMS.length).fill(0)};
 
 function showToast(message){
  let toast=document.getElementById("globalToast");
@@ -566,20 +562,12 @@ function calculateSalesUI(){
  return x;
 }
 function calculate(){
+ const actual=totals(vals.actual);
  const salesClose=calculateSalesUI();
  const expectedCash=salesClose.cash+100000;
  $("resultCashSales").textContent=fmt(salesClose.cash);
  $("topSalesCash").textContent=fmt(salesClose.cash);
  $("resultExpectedCash").textContent=fmt(expectedCash);
- const actual=totals(vals.actual);
- const reserveDifference=actual-expectedCash;
- const resultCheck=$("resultCheck");
- resultCheck.classList.toggle("bad",reserveDifference!==0);
- $("resultCheckIcon").textContent=reserveDifference===0?"✓":"!";
- $("resultCheckTitle").textContent=reserveDifference===0?"준비금 차이 없음":(reserveDifference>0?"초과 회수 필요":"회수 부족");
- $("resultCheckNote").textContent=reserveDifference===0
-  ?"현재 현금이 예상 레지 현금과 일치해요."
-  :"현재 현금과 예상 레지 현금의 차이: "+(reserveDifference>0?"+ ":"− ")+fmt(Math.abs(reserveDifference));
  const deposit=totals(vals.deposit),sales=totals(vals.sales);
  // Register cash sales include the deposit; subtract the separately stored deposit
  // to calculate the cash sales amount that should actually be collected.
@@ -652,7 +640,10 @@ function restoreFormData(data) {
 
   Object.keys(vals).forEach(type => {
     if (Array.isArray(data.vals[type])) {
-      vals[type] = data.vals[type].slice();
+      // 이전 저장 기록(7개 권종)도 그대로 불러오고, 새 5엔·1엔은 0개로 초기화
+      vals[type] = DENOMS.map((_, i) => Number(data.vals[type][i]) || 0);
+    } else {
+      vals[type] = Array(DENOMS.length).fill(0);
     }
   });
 
