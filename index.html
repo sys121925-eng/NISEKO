@@ -705,25 +705,27 @@ function calculate(){
  const actual=totals(vals.actual);
  const deposit=totals(vals.deposit);
  const salesClose=calculateSalesUI();
- const expectedCash=salesClose.cash+salesClose.depositSales+100000;
- // 실제 레지 현금에서 별도로 분리해 센 보증금을 제외한 금액으로 예상 현금과 비교
- const actualWithoutDeposit=actual-deposit;
+ // 예상 레지 현금에는 매출 입력의 보증금도 포함
+ const expectedRegisterCash=salesClose.cash+salesClose.depositSales+100000;
+ // 실제 센 현금에서 매출 입력 보증금을 제외한 금액을 현금 매출+준비금과 비교
+ const actualWithoutDeposit=actual-salesClose.depositSales;
+ const expectedCashForComparison=salesClose.cash+100000;
  $("resultCashSales").textContent=fmt(salesClose.cash);
  $("topSalesCash").textContent=fmt(salesClose.cash);
- $("resultExpectedCash").textContent=fmt(expectedCash);
- $("resultDepositCash").textContent=fmt(deposit);
- const isCorrect = actualWithoutDeposit === expectedCash && !salesClose.invalid;
- const resultDifference = actualWithoutDeposit - expectedCash;
+ $("resultExpectedCash").textContent=fmt(expectedRegisterCash);
+ $("resultDepositCash").textContent=fmt(salesClose.depositSales);
+ const isCorrect = actualWithoutDeposit === expectedCashForComparison && !salesClose.invalid;
+ const resultDifference = actualWithoutDeposit - expectedCashForComparison;
  const resultCheck = $("resultCheck");
  resultCheck.classList.toggle("bad", !isCorrect);
  $("resultCheckIcon").textContent = isCorrect ? "✓" : "!";
- $("resultCheckTitle").textContent = isCorrect ? (deposit > 0 ? "보증금 제외 시 일치해요." : "맞아요") : "틀려요";
+ $("resultCheckTitle").textContent = isCorrect ? (salesClose.depositSales > 0 ? "보증금 제외 시 일치해요." : "맞아요") : "틀려요";
  const resultCheckNote = $("resultCheckNote");
  if (salesClose.invalid) {
   resultCheckNote.textContent = "매출 금액을 먼저 확인해 주세요.";
   resultCheckNote.hidden = false;
- } else if (isCorrect && deposit > 0) {
-  resultCheckNote.textContent = "실제 레지 현금에서 보증금 " + fmt(deposit) + "을(를) 제외하면 예상 금액과 일치해요.";
+ } else if (isCorrect && salesClose.depositSales > 0) {
+  resultCheckNote.textContent = "실제 레지 현금에서 매출 입력 보증금 " + fmt(salesClose.depositSales) + "을(를) 제외하면 예상 금액과 일치해요.";
   resultCheckNote.hidden = false;
  } else if (resultDifference < 0) {
   resultCheckNote.textContent = fmt(Math.abs(resultDifference)) + " 부족해요. (보증금 제외 기준)";
