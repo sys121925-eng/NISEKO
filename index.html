@@ -485,6 +485,7 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
    <div class="result-metric"><span>예상 레지 현금</span><strong id="resultExpectedCash">¥100,000</strong></div>
   </div>
   <div class="result-float"><span>기본 준비금</span><strong>¥100,000</strong></div>
+  <div class="result-float"><span>보증금</span><strong id="resultDepositCash">¥0</strong></div>
   <div class="result-check" id="resultCheck">
    <div class="result-check-icon" id="resultCheckIcon">✓</div>
    <div>
@@ -702,32 +703,39 @@ function calculateSalesUI(){
 }
 function calculate(){
  const actual=totals(vals.actual);
+ const deposit=totals(vals.deposit);
  const salesClose=calculateSalesUI();
  const expectedCash=salesClose.cash+salesClose.depositSales+100000;
+ // 실제 레지 현금에서 별도로 분리해 센 보증금을 제외한 금액으로 예상 현금과 비교
+ const actualWithoutDeposit=actual-deposit;
  $("resultCashSales").textContent=fmt(salesClose.cash);
  $("topSalesCash").textContent=fmt(salesClose.cash);
  $("resultExpectedCash").textContent=fmt(expectedCash);
- const isCorrect = actual === expectedCash && !salesClose.invalid;
- const resultDifference = actual - expectedCash;
+ $("resultDepositCash").textContent=fmt(deposit);
+ const isCorrect = actualWithoutDeposit === expectedCash && !salesClose.invalid;
+ const resultDifference = actualWithoutDeposit - expectedCash;
  const resultCheck = $("resultCheck");
  resultCheck.classList.toggle("bad", !isCorrect);
  $("resultCheckIcon").textContent = isCorrect ? "✓" : "!";
- $("resultCheckTitle").textContent = isCorrect ? "맞아요" : "틀려요";
+ $("resultCheckTitle").textContent = isCorrect ? (deposit > 0 ? "보증금 제외 시 일치해요." : "맞아요") : "틀려요";
  const resultCheckNote = $("resultCheckNote");
  if (salesClose.invalid) {
   resultCheckNote.textContent = "매출 금액을 먼저 확인해 주세요.";
   resultCheckNote.hidden = false;
+ } else if (isCorrect && deposit > 0) {
+  resultCheckNote.textContent = "실제 레지 현금에서 보증금 " + fmt(deposit) + "을(를) 제외하면 예상 금액과 일치해요.";
+  resultCheckNote.hidden = false;
  } else if (resultDifference < 0) {
-  resultCheckNote.textContent = fmt(Math.abs(resultDifference)) + " 부족해요.";
+  resultCheckNote.textContent = fmt(Math.abs(resultDifference)) + " 부족해요. (보증금 제외 기준)";
   resultCheckNote.hidden = false;
  } else if (resultDifference > 0) {
-  resultCheckNote.textContent = fmt(resultDifference) + " 많아요.";
+  resultCheckNote.textContent = fmt(resultDifference) + " 많아요. (보증금 제외 기준)";
   resultCheckNote.hidden = false;
  } else {
   resultCheckNote.textContent = "";
   resultCheckNote.hidden = true;
  }
- const deposit=totals(vals.deposit),sales=totals(vals.sales);
+ const sales=totals(vals.sales);
  // Register cash sales include the deposit; subtract the separately stored deposit
  // to calculate the cash sales amount that should actually be collected.
  const collectionTarget=Math.max(0,salesClose.cash);
