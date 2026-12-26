@@ -706,7 +706,7 @@ function calculate(){
  const deposit=totals(vals.deposit);
  const salesClose=calculateSalesUI();
  // 예상 레지 현금에는 매출 입력의 보증금도 포함
- const expectedRegisterCash=salesClose.cash+salesClose.depositSales+100000;
+ const expectedRegisterCash=salesClose.cash-salesClose.depositSales+100000;
  // 실제 센 현금에서 매출 입력 보증금을 제외한 금액을 현금 매출+준비금과 비교
  const actualWithoutDeposit=actual-salesClose.depositSales;
  const expectedCashForComparison=salesClose.cash+100000;
