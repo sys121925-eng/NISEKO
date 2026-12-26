@@ -452,6 +452,8 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
   <input class="fieldinput" id="registerSales" type="text" inputmode="numeric" placeholder="0" style="height:48px;text-align:right;padding:0 14px;font-size:18px">
   <label class="sectionlabel" for="cardSales" style="display:block;margin-top:15px">카드</label>
   <input class="fieldinput" id="cardSales" type="text" inputmode="numeric" placeholder="0" style="height:48px;text-align:right;padding:0 14px;font-size:18px">
+  <label class="sectionlabel" for="depositSales" style="display:block;margin-top:15px">보증금</label>
+  <input class="fieldinput" id="depositSales" type="text" inputmode="numeric" placeholder="0" style="height:48px;text-align:right;padding:0 14px;font-size:18px">
  </div>
  <div class="card">
   <details class="formula-details other-details">
@@ -470,6 +472,7 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
     <div><span>총매출</span><strong id="calcRegister">¥0</strong></div>
     <div><span>− 카드</span><strong id="calcCard">¥0</strong></div>
     <div><span>− 기타</span><strong id="calcOther">¥0</strong></div>
+    <div><span>− 보증금</span><strong id="calcDepositSales">¥0</strong></div>
     <div class="strong"><span>현금 매출</span><strong id="calcCashSales">¥0</strong></div>
    </div>
   </details>
@@ -688,19 +691,19 @@ function formatSalesInput(el){
  try{el.setSelectionRange(pos,pos);}catch(e){}
  calculate();
 }
-["registerSales","cardSales"].forEach(id=>{const el=$(id);el.addEventListener("input",()=>formatSalesInput(el));});
-function salesTotals(){const register=numericValue($("registerSales").value),card=numericValue($("cardSales").value),other=otherPayments.reduce((s,x)=>s+otherPaymentAmount(normalizeOtherPayment(x)),0),roomCharge=otherPayments.reduce((s,x)=>{x=normalizeOtherPayment(x);return s+(x.kind==="room"?otherPaymentAmount(x):0);},0);return {register,card,other,roomCharge,cash:register-card-other,invalid:card+other>register};}
+["registerSales","cardSales","depositSales"].forEach(id=>{const el=$(id);el.addEventListener("input",()=>formatSalesInput(el));});
+function salesTotals(){const register=numericValue($("registerSales").value),card=numericValue($("cardSales").value),depositSales=numericValue($("depositSales").value),other=otherPayments.reduce((s,x)=>s+otherPaymentAmount(normalizeOtherPayment(x)),0),roomCharge=otherPayments.reduce((s,x)=>{x=normalizeOtherPayment(x);return s+(x.kind==="room"?otherPaymentAmount(x):0);},0);return {register,card,depositSales,other,roomCharge,cash:register-card-other-depositSales,invalid:card+other+depositSales>register};}
 function calculateSalesUI(){
- const x=salesTotals();$("roomChargeTotal").textContent=fmt(x.roomCharge);$("otherTotal").textContent=fmt(x.other);$("calcRegister").textContent=fmt(x.register);$("calcCard").textContent="− "+fmt(x.card);$("calcOther").textContent="− "+fmt(x.other);$("calcCashSales").textContent=fmt(x.cash);
+ const x=salesTotals();$("roomChargeTotal").textContent=fmt(x.roomCharge);$("otherTotal").textContent=fmt(x.other);$("calcRegister").textContent=fmt(x.register);$("calcCard").textContent="− "+fmt(x.card);$("calcOther").textContent="− "+fmt(x.other);$("calcDepositSales").textContent="− "+fmt(x.depositSales);$("calcCashSales").textContent=fmt(x.cash);
  const box=$("salesStatus");box.classList.toggle("bad",x.invalid);$("salesStatusIcon").textContent=x.invalid?"!":"✓";
- $("salesStatusText").textContent=x.invalid?"카드와 기타 합계가 레지 매출보다 커요.":"현금 매출이 계산됐어요.";
+ $("salesStatusText").textContent=x.invalid?"카드, 기타, 보증금 합계가 레지 매출보다 커요.":"현금 매출이 계산됐어요.";
  $("salesStatusNote").textContent=x.invalid?"매출 금액을 다시 확인해 주세요.": "다음 단계에서 실제로 매출로 회수할 지폐·동전 합계와 비교할게요.";
  return x;
 }
 function calculate(){
  const actual=totals(vals.actual);
  const salesClose=calculateSalesUI();
- const expectedCash=salesClose.cash+100000;
+ const expectedCash=salesClose.cash+salesClose.depositSales+100000;
  $("resultCashSales").textContent=fmt(salesClose.cash);
  $("topSalesCash").textContent=fmt(salesClose.cash);
  $("resultExpectedCash").textContent=fmt(expectedCash);
@@ -783,6 +786,7 @@ function getFormData() {
     vals: JSON.parse(JSON.stringify(vals)),
     registerSales: $("registerSales").value,
     cardSales: $("cardSales").value,
+    depositSales: $("depositSales").value,
     otherPayments: JSON.parse(JSON.stringify(otherPayments)),
     exchangeEnabled: $("exchangeEnabled").checked
   };
@@ -805,7 +809,8 @@ function restoreFormData(data) {
 
   $("registerSales").value = data.registerSales ?? "";
   $("cardSales").value = data.cardSales ?? "";
-  ["registerSales", "cardSales"].forEach(id => { const el = $(id); const digits = el.value.replace(/\D/g, ""); el.value = digits ? Number(digits).toLocaleString("ja-JP") : ""; });
+  $("depositSales").value = data.depositSales ?? "";
+  ["registerSales", "cardSales", "depositSales"].forEach(id => { const el = $(id); const digits = el.value.replace(/\D/g, ""); el.value = digits ? Number(digits).toLocaleString("ja-JP") : ""; });
 
   otherPayments = Array.isArray(data.otherPayments)
     ? data.otherPayments.map(x => normalizeOtherPayment({...x}))
