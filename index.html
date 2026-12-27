@@ -25,6 +25,11 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
 .tabs button{flex:1;height:44px;border:0;border-radius:13px;background:#e8edf5;color:#85909e;font-size:12px;font-weight:850}
 .tabs button.active{background:var(--blue);color:#fff}
 .page{display:none}.page.active{display:block}
+.dashboard-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 14px}
+.dashboard-actions button{min-height:48px;border:0;border-radius:14px;background:#e8edf5;color:#536174;font-size:13px;font-weight:850}
+.dashboard-actions button.primary{grid-column:1/-1;background:var(--blue);color:#fff;box-shadow:0 3px 9px #4b80ed25}
+#page0 .record-card{margin-top:14px}
+
 .card{background:var(--card);border-radius:22px;padding:20px;margin-bottom:14px;box-shadow:0 5px 22px #25364d08}
 .cardhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:16px}
 .cardhead strong{font-size:17px;font-weight:900;letter-spacing:-.4px}
@@ -311,6 +316,21 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
 .season-sub{font-size:10px;color:#9a7b4b;line-height:1.4}
 .season-select{height:38px;max-width:135px;min-width:115px;padding:0 9px;border:1px solid #e7cf9f;border-radius:10px;background:#fff;color:#725117;font-size:12px;font-weight:850}
 @media(max-width:390px){.season-banner{padding:11px 12px}.season-select{min-width:105px;max-width:115px}}
+.dashboard-cash-details{margin:2px 2px 12px;padding:0;border:0;background:transparent}
+.dashboard-cash-details summary{display:inline-flex;align-items:center;gap:8px;min-height:30px;cursor:pointer;list-style:none;color:#7c899a;font-size:12px;font-weight:800}
+.dashboard-cash-details summary::-webkit-details-marker{display:none}
+.dashboard-cash-details summary:after{content:"＋";color:#4b80ed;font-size:13px;font-weight:700}
+.dashboard-cash-details[open] summary:after{content:"−"}
+.dashboard-cash-details .details-action{margin-left:auto;color:#4b80ed;font-weight:850}
+.dashboard-cash-details .formula{margin:4px 0 10px;padding:2px 12px 10px;background:#f7f9fc;border-radius:12px}
+.dashboard-cash-details .formula div{display:flex;justify-content:space-between;gap:10px;padding:8px 1px;border-bottom:1px solid #edf0f4;font-size:12px;color:#8490a0}
+.dashboard-cash-details .formula div strong{color:#344052;font-weight:850;white-space:nowrap}
+.dashboard-cash-details .formula div:last-child{border-bottom:0}
+.dashboard-cash-details .formula .strong{margin-top:5px;padding-top:11px;border-top:1px solid #e2e8f0;font-size:13px;color:#263244;font-weight:900}
+.dashboard-cash-details .formula .strong strong{font-size:16px;color:var(--blue)}
+.other-details{margin-top:0}
+.other-details-heading{font-size:13px;font-weight:900;color:#344052;margin:0 0 10px}
+
 </style>
 </head>
 <body>
@@ -320,28 +340,48 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
  <div class="date" id="today"></div>
 </header>
 
-<section class="welcome">
- <div class="greeting">오늘도 수고했어요 👋</div>
- <h1>오늘 현금, 얼마나 있나요?</h1>
-</section>
-<section class="top-summary-grid">
- <div class="tophero">
-  <div class="tophero-label">현재 현금</div>
-  <div class="tophero-amount" id="topCashTotal">¥0</div>
- </div>
- <div class="top-sales-card">
-  <div class="top-sales-label">오늘 매출</div>
-  <div class="top-sales-amount" id="topSalesCash">¥0</div>
-  <div class="top-sales-caption">오늘 현금 매출</div>
- </div>
-</section>
-<nav class="tabs" aria-label="마감 단계">
-  <button type="button" id="tab1" class="active">1. 현금 세기</button>
-  <button type="button" id="tab2">2. 매출 마감</button>
-  <button type="button" id="tab3">3. 현금 분배</button>
+<nav class="tabs" aria-label="화면 이동">
+  <button type="button" id="tab0" class="active">결과</button>
+  <button type="button" id="tab1">현금 입력</button>
+  <button type="button" id="tab2">매출 입력</button>
+  <button type="button" id="tab3">현금 분배</button>
 </nav>
 
-<section class="card record-card" id="saveCard">
+
+
+<section class="page active" id="page0">
+ <div class="card">
+  <div class="cardhead"><strong>오늘 마감 요약</strong><span class="hint">자동 계산</span></div>
+  <div class="result-metrics">
+   <div class="result-metric primary">
+    <span>오늘 현금 매출</span>
+    <strong id="dashCashSales">¥0</strong>
+   </div>
+   <div class="result-metric"><span>예상 레지 현금</span><strong id="dashExpectedCash">¥100,000</strong></div>
+  </div>
+  <details class="dashboard-cash-details">
+   <summary><span class="details-action">자세히 보기</span></summary>
+   <div class="formula">
+    <div><span>총매출</span><strong id="calcRegister">¥0</strong></div>
+    <div><span>− 카드</span><strong id="calcCard">¥0</strong></div>
+    <div><span>− 기타</span><strong id="calcOther">¥0</strong></div>
+    <div><span>− 보증금 합계</span><strong id="calcDepositSales">¥0</strong></div>
+    <div class="strong"><span>현금 매출</span><strong id="calcCashSales">¥0</strong></div>
+   </div>
+  </details>
+  <div class="result-float"><span>현재 실제 현금</span><strong id="dashActualCash">¥0</strong></div>
+  <div class="result-float"><span>보증금 합계 (현금 + 카드)</span><strong id="dashDepositTotal">¥0</strong></div>
+  <div class="result-check" id="dashResultCheck">
+   <div class="result-check-icon" id="dashResultCheckIcon">✓</div>
+   <div><div class="result-check-title" id="dashResultCheckTitle">입력 대기</div><div class="result-check-note" id="dashResultCheckNote">현금과 매출을 입력하면 마감 결과가 여기에 표시돼요.</div></div>
+  </div>
+ </div>
+ <div class="dashboard-actions">
+  <button type="button" class="primary" onclick="window.cashAppNav(2)">＋ 매출 입력</button>
+  <button type="button" onclick="window.cashAppNav(1)">현금 입력</button>
+  <button type="button" onclick="window.cashAppNav(3)">현금 분배</button>
+ </div>
+ <section class="card record-card" id="saveCard">
   <div class="record-toolbar">
     <div>
       <strong>💾 마감 기록</strong>
@@ -354,8 +394,9 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
     <div id="recordItems"></div>
   </div>
 </section>
+</section>
 
-<section class="page active" id="page1">
+<section class="page" id="page1">
  <div class="card">
   <div class="cardhead"><strong>① 현재 현금</strong><span class="hint">현재 레지 현금 전체</span></div>
   <div class="moneyhero"><small>현금 합계</small><strong id="actualTotal">¥0</strong></div>
@@ -460,42 +501,12 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
    </div>
   </div>
   <div class="sectionlabel" style="display:block;margin-top:18px;margin-bottom:8px">기타</div>
-  <details class="formula-details other-details">
-   <summary><span class="hint" style="float:none;margin-left:0">룸 차지 · 교환권 · 쿠폰 등</span></summary>
+  <div class="other-details">
+   <div class="other-details-heading">룸 차지 · 교환권 · 쿠폰 등</div>
    <div id="otherPaymentRows"></div>
    <button type="button" id="addOther" style="width:100%;height:42px;border:1px dashed #b8c9df;border-radius:11px;background:#f5f9ff;color:#2674d9;font-weight:850;font-size:12px">＋ 항목 추가</button>
    <div class="sumrow"><span>룸 차지 합계</span><strong id="roomChargeTotal">¥0</strong></div>
    <div class="sumrow"><span>기타 합계</span><strong id="otherTotal">¥0</strong></div>
-  </details>
- </div>
- <div class="card">
-  <div class="cardhead"><strong>현금 계산</strong><span class="hint">자동 계산</span></div>
-  <details class="formula-details">
-   <summary>계산 내역 보기</summary>
-   <div class="formula">
-    <div><span>총매출</span><strong id="calcRegister">¥0</strong></div>
-    <div><span>− 카드</span><strong id="calcCard">¥0</strong></div>
-    <div><span>− 기타</span><strong id="calcOther">¥0</strong></div>
-    <div><span>− 보증금 합계</span><strong id="calcDepositSales">¥0</strong></div>
-    <div class="strong"><span>현금 매출</span><strong id="calcCashSales">¥0</strong></div>
-   </div>
-  </details>
-  <div class="status" id="salesStatus"><div class="statusicon" id="salesStatusIcon">✓</div><div><div class="statustext" id="salesStatusText">매출 금액을 입력해 주세요.</div><div class="statusnote" id="salesStatusNote">계산된 현금 매출을 다음 단계의 실제 매출 회수 금액과 비교해요.</div></div></div>
- </div>
- <div class="card">
-  <div class="cardhead"><strong>③ 마감 결과</strong><span class="hint">자동 계산</span></div>
-  <div class="result-metrics">
-   <div class="result-metric primary"><span>오늘 현금 매출</span><strong id="resultCashSales">¥0</strong></div>
-   <div class="result-metric"><span>예상 레지 현금</span><strong id="resultExpectedCash">¥100,000</strong></div>
-  </div>
-  <div class="result-float"><span>기본 준비금</span><strong>¥100,000</strong></div>
-  <div class="result-float"><span>보증금 합계 (현금 + 카드)</span><strong id="resultDepositCash">¥0</strong></div>
-  <div class="result-check" id="resultCheck">
-   <div class="result-check-icon" id="resultCheckIcon">✓</div>
-   <div>
-    <div class="result-check-title" id="resultCheckTitle">맞아요</div>
-    <div class="result-check-note" id="resultCheckNote" hidden></div>
-   </div>
   </div>
  </div>
  <div class="actions"><button type="button" id="back1">← 현금 세기</button><button type="button" class="primary" id="next3">다음 · 현금 분배하기 →</button></div>
@@ -557,8 +568,9 @@ document.querySelectorAll("[data-exchange]").forEach(input=>input.addEventListen
  const t=input.dataset.exchange,i=Number(input.dataset.i),v=input.value.trim()===""?0:Number(input.value);
  vals[t][i]=Number.isFinite(v)&&v>=0?Math.floor(v):0;calculate();
 }));
-function nav(n){[1,2,3].forEach(i=>{$("page"+i).classList.toggle("active",i===n);$("tab"+i).classList.toggle("active",i===n);});window.scrollTo({top:0,behavior:"smooth"});}
-$("tab1").onclick=()=>nav(1);$("tab2").onclick=()=>nav(2);$("tab3").onclick=()=>nav(3);$("next2").onclick=()=>nav(2);$("back1").onclick=()=>nav(1);$("next3").onclick=()=>nav(3);$("back2").onclick=()=>nav(2);
+function nav(n){[0,1,2,3].forEach(i=>{$("page"+i).classList.toggle("active",i===n);$("tab"+i).classList.toggle("active",i===n);});window.scrollTo({top:0,behavior:"smooth"});}
+window.cashAppNav=nav;
+$("tab0").onclick=()=>nav(0);$("tab1").onclick=()=>nav(1);$("tab2").onclick=()=>nav(2);$("tab3").onclick=()=>nav(3);$("next2").onclick=()=>nav(2);$("back1").onclick=()=>nav(1);$("next3").onclick=()=>nav(3);$("back2").onclick=()=>nav(2);
 document.querySelectorAll("[data-type]").forEach(input=>input.addEventListener("input",()=>{const t=input.dataset.type,i=Number(input.dataset.i),v=input.value.trim()===""?0:Number(input.value);vals[t][i]=Number.isFinite(v)&&v>=0?Math.floor(v):0;calculate();}));
 function totals(a){return a.reduce((s,n,i)=>s+n*DENOMS[i],0)}
 let otherPayments=[{kind:"room",name:"룸 차지",amount:0}];
@@ -708,9 +720,6 @@ function salesTotals(){const register=numericValue($("registerSales").value),car
 
 function calculateSalesUI(){
  const x=salesTotals();$("roomChargeTotal").textContent=fmt(x.roomCharge);$("otherTotal").textContent=fmt(x.other);$("calcRegister").textContent=fmt(x.register);$("calcCard").textContent="− "+fmt(x.card);$("calcOther").textContent="− "+fmt(x.other);$("calcDepositSales").textContent="− "+fmt(x.depositSales);$("calcCashSales").textContent=fmt(x.cash);
- const box=$("salesStatus");box.classList.toggle("bad",x.invalid);$("salesStatusIcon").textContent=x.invalid?"!":"✓";
- $("salesStatusText").textContent=x.invalid?"카드, 기타, 현금·카드 보증금 합계가 레지 매출보다 커요.":"현금 매출이 계산됐어요.";
- $("salesStatusNote").textContent=x.invalid?"매출 금액을 다시 확인해 주세요.": "다음 단계에서 실제로 매출로 회수할 지폐·동전 합계와 비교할게요.";
  return x;
 }
 function calculate(){
@@ -719,17 +728,17 @@ function calculate(){
  // 예상 레지 현금에는 매출 입력의 보증금도 포함
  const expectedRegisterCash=salesClose.cash+100000;
 const expectedCashForComparison = expectedRegisterCash;
- $("resultCashSales").textContent=fmt(salesClose.cash);
- $("topSalesCash").textContent=fmt(salesClose.cash);
- $("resultExpectedCash").textContent=fmt(expectedRegisterCash);
- $("resultDepositCash").textContent=fmt(salesClose.depositSales);
+ $("dashCashSales").textContent=fmt(salesClose.cash);
+ 
+ $("dashExpectedCash").textContent=fmt(expectedRegisterCash);
+ $("dashDepositTotal").textContent=fmt(salesClose.depositSales);
 const isCorrect = actual === expectedCashForComparison && !salesClose.invalid;
 const resultDifference = actual - expectedCashForComparison;
- const resultCheck = $("resultCheck");
+ const resultCheck = $("dashResultCheck");
  resultCheck.classList.toggle("bad", !isCorrect);
- $("resultCheckIcon").textContent = isCorrect ? "✓" : "!";
- $("resultCheckTitle").textContent = isCorrect ? (salesClose.depositSales > 0 ? "보증금 제외 시 일치해요." : "맞아요") : "틀려요";
- const resultCheckNote = $("resultCheckNote");
+ $("dashResultCheckIcon").textContent = isCorrect ? "✓" : "!";
+ $("dashResultCheckTitle").textContent = isCorrect ? (salesClose.depositSales > 0 ? "보증금 제외 시 일치해요." : "맞아요") : "틀려요";
+ const resultCheckNote = $("dashResultCheckNote");
  if (salesClose.invalid) {
   resultCheckNote.textContent = "매출 금액을 먼저 확인해 주세요.";
   resultCheckNote.hidden = false;
@@ -744,8 +753,9 @@ const resultDifference = actual - expectedCashForComparison;
   resultCheckNote.hidden = false;
  } else {
   resultCheckNote.textContent = "";
-  resultCheckNote.hidden = true;
+  resultCheckNote.hidden = false;
  }
+
  const sales=totals(vals.sales);
  // Register cash sales include the deposit; subtract the separately stored deposit
  // to calculate the cash sales amount that should actually be collected.
@@ -762,7 +772,8 @@ const resultDifference = actual - expectedCashForComparison;
  const exchangeMismatch=exchangeEnabled&&exchangeIn!==exchangeOut;
  const exchangeOverdraw=afterDepositQty.some((n,i)=>n-(exchangeEnabled?vals.exchangeIn[i]:0)<0);
  const invalid=remainQty.some(n=>n<0)||exchangeOverdraw||exchangeMismatch;
- $("actualTotal").textContent=fmt(actual);$("actualBottom").textContent=fmt(actual);$("topCashTotal").textContent=fmt(actual);
+ $("actualTotal").textContent=fmt(actual);$("actualBottom").textContent=fmt(actual);
+ $("dashActualCash").textContent=fmt(actual);
  $("salesCashTotal").textContent=fmt(sales);$("fRemain").textContent=fmt(remain);
  $("collectionCashTarget").textContent=fmt(collectionTarget);
  $("stepActual").textContent=fmt(actual);
@@ -895,29 +906,15 @@ $("saveRecord").onclick = async () => {
   }
 };
 
-// 저장 목록 열기 / 닫기
-$("toggleRecords").onclick = async (event) => {
-  event.stopPropagation();
+// 저장 목록 열기
+$("toggleRecords").onclick = async () => {
   const list = $("recordList");
-  const willOpen = list.hidden;
-  list.hidden = !willOpen;
+  list.hidden = !list.hidden;
 
-  if (willOpen) {
+  if (!list.hidden) {
     await loadRecords();
   }
 };
-
-// 저장 목록 바깥을 클릭하면 닫기
-document.addEventListener("click", (event) => {
-  const list = $("recordList");
-  const toggle = $("toggleRecords");
-
-  if (!list.hidden &&
-      !list.contains(event.target) &&
-      !toggle.contains(event.target)) {
-    list.hidden = true;
-  }
-});
 
 // 저장 목록 불러오기
 async function loadRecords() {
@@ -993,6 +990,7 @@ async function loadRecord(id) {
     }
 
     restoreFormData(record.data);
+    // 기록을 불러오면 저장 목록을 자동으로 닫기
     $("recordList").hidden = true;
     showToast("불러오기 완료");
 
@@ -1016,8 +1014,8 @@ async function deleteRecord(id) {
       throw new Error("삭제 실패");
     }
 
-    $("recordList").hidden = true;
     showToast("삭제 완료");
+    await loadRecords();
 
   } catch (error) {
     alert("삭제 실패: " + error.message);
