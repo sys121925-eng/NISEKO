@@ -331,6 +331,57 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
 .other-details{margin-top:0}
 .other-details-heading{font-size:13px;font-weight:900;color:#344052;margin:0 0 10px}
 
+/* 매출 회수 요약 및 권종별 입력 UI */
+.collection-summary{background:#f5f7fb;border:1px solid #e3e9f2;border-radius:24px;padding:25px 28px;margin:0 0 18px}
+.collection-summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding-bottom:23px}
+.collection-summary-grid div{display:flex;flex-direction:column;gap:8px;min-width:0}
+.collection-summary-grid span,.collection-gap-row span{font-size:13px;color:#8994a3;font-weight:850}
+.collection-summary-grid strong{font-size:27px;line-height:1.15;letter-spacing:-1px;font-weight:950;white-space:nowrap;color:#202733}
+.collection-gap-row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #dfe6ef;padding-top:22px}
+.collection-gap-row strong{font-size:23px;font-weight:950;color:#202733;white-space:nowrap}
+.collection-progress{height:12px;background:#e3eaf3;border-radius:99px;overflow:hidden;margin-top:19px}
+.collection-progress span{display:block;width:0;height:100%;background:#4b80ed;border-radius:99px;transition:width .15s}
+.collection-summary.complete .collection-progress span{background:#159b62}
+.collection-summary.complete .collection-gap-row strong,.collection-summary.complete #collectionFeedback{color:#159b62}
+.collection-summary.over .collection-gap-row strong,.collection-summary.over #collectionFeedback{color:#df4b4b}
+.collection-feedback{font-size:12px;color:#8994a3;margin-top:17px;line-height:1.45;font-weight:800}
+.sales-allochead,.sales-allocrow{grid-template-columns:minmax(105px,1.2fr) minmax(72px,.8fr) minmax(85px,1fr);gap:10px}
+.sales-allochead{align-items:center;padding:0 0 10px;color:#7f8a99;font-size:11px;font-weight:800;letter-spacing:-.2px;line-height:1.3}
+.sales-allochead span:first-child{text-align:left}
+.sales-allochead span:nth-child(2){text-align:center}
+.sales-allochead span:nth-child(3){text-align:right}
+.sales-allocrow{padding:12px 0;min-height:64px;color:#202733}
+.sales-denom{display:flex;flex-direction:column;gap:3px;min-width:0}
+.sales-denom strong{font-size:14px;font-weight:800;letter-spacing:-.35px;line-height:1.25;white-space:nowrap}
+.sales-denom small{font-size:10px;color:#8994a3;font-weight:600;letter-spacing:-.1px;line-height:1.35;white-space:nowrap}
+.sales-allocrow .fieldinput{width:76px;font-family:inherit;font-size:14px;font-weight:750;line-height:1;text-align:center}
+.sales-allocrow .cellmoney{text-align:right;white-space:nowrap;font-size:14px;font-weight:750;letter-spacing:-.25px;font-variant-numeric:tabular-nums}
+@media(max-width:600px){
+ .collection-summary{padding:18px 16px;border-radius:18px}
+ .collection-summary-grid{gap:12px;padding-bottom:17px}
+ .collection-summary-grid span,.collection-gap-row span{font-size:12px}
+ .collection-summary-grid strong{font-size:25px}
+ .collection-gap-row{padding-top:16px}
+ .collection-gap-row strong{font-size:21px}
+ .collection-progress{height:8px;margin-top:14px}
+ .collection-feedback{font-size:12px;margin-top:12px}
+}
+@media(max-width:390px){
+ .sales-allochead,.sales-allocrow{grid-template-columns:minmax(92px,1.1fr) minmax(62px,.75fr) minmax(75px,1fr);gap:6px}
+ .sales-allochead{font-size:11px}
+ .sales-denom strong{font-size:14px}
+ .sales-denom small{font-size:10px}
+ .sales-allocrow .fieldinput{width:62px}
+ .sales-allocrow .cellmoney{font-size:13px}
+}
+
+
+
+.next-day-balance{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:18px 0 22px;padding:20px 24px;background:#f5f7fb;border:1px solid #edf0f5;border-radius:20px}
+.next-day-balance span{font-size:15px;font-weight:800;color:#7f8a99}
+.next-day-balance strong{font-size:27px;font-weight:950;letter-spacing:-.6px;color:#202733;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:520px){.next-day-balance{padding:16px 18px;border-radius:16px;margin:14px 0 18px}.next-day-balance span{font-size:13px}.next-day-balance strong{font-size:22px}}
+
 </style>
 </head>
 <body>
@@ -444,28 +495,24 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
  </div>
  <div class="card">
   <div class="cardhead"><strong>② 매출 회수</strong><span class="hint">회수할 개수</span></div>
-  <div class="collection-target">
-   <div><span>회수 목표</span><strong id="collectionCashTarget">¥0</strong></div>
-   <small>매출 마감에서 계산된 금액이에요. 이 금액에 맞춰 지폐 개수를 입력해 주세요.</small>
-  </div>
-  <div class="allochead"><span>권종</span><span>회수 개수</span><span>금액</span><span>가능 개수</span></div>
-  <div id="salesRows"></div>
-  <div class="sumrow"><span>회수 합계</span><strong id="salesCashTotal">¥0</strong></div>
- </div>
- <div class="card">
-  <div class="cardhead"><strong>③ 최종 잔액</strong><span class="hint">교환 후 매출 회수까지 반영</span></div>
-  <details class="balance-details">
-   <summary>현금 계산 내역 보기</summary>
-   <div class="balance-steps">
-    <div><span>현재 현금</span><strong id="stepActual">¥0</strong></div>
-    <div><span>± 현금 교환</span><strong id="stepExchange">¥0</strong></div>
-    <div><span>− 매출 회수</span><strong id="stepSales">− ¥0</strong></div>
+  <div class="collection-summary" id="collectionSummary">
+   <div class="collection-summary-grid">
+    <div><span>회수 목표</span><strong id="collectionCashTarget">¥0</strong></div>
+    <div><span>현재 회수</span><strong id="salesCashTotal">¥0</strong></div>
    </div>
-  </details>
-  <div class="allochead remainhead"><span>권종</span><span>남은 개수</span><span>남은 금액</span></div>
-  <div id="remainingRows"></div>
-  <div class="sumrow"><span>다음 날 잔액</span><strong id="fRemain">¥0</strong></div>
-  <div class="note">다음 날 레지 준비금 목표는 ¥100,000이에요.</div>
+   <div class="collection-gap-row">
+    <span id="collectionGapLabel">목표 달성</span>
+    <strong id="collectionGap">¥0</strong>
+   </div>
+   <div class="collection-progress"><span id="collectionProgress"></span></div>
+   <div class="collection-feedback" id="collectionFeedback">회수 목표 금액이 없어요.</div>
+  </div>
+  <div class="allochead sales-allochead"><span>권종</span><span>회수 개수</span><span>금액</span></div>
+  <div id="salesRows"></div>
+  <div class="next-day-balance" aria-live="polite">
+   <span>다음 날 잔액</span>
+   <strong id="nextDayBalance">¥0</strong>
+  </div>
  </div>
  <div class="actions close-actions">
   <button type="button" id="back2">← 매출 마감</button>
@@ -546,11 +593,10 @@ function rowHTML(type,i){
  const label=type==="deposit"?"보증금":type==="sales"?"매출 회수":"준비금 목표";
  const input=`<input class="fieldinput" data-type="${type}" data-i="${i}" type="number" min="0" step="1" inputmode="numeric" placeholder="0" aria-label="${d}엔 ${label} 개수">`;
   if(type==="deposit")return `<div class="allocrow depositrow"><div class="denom">${fmt(d)}</div>${input}<span class="cellmoney" id="depositAmount${i}">¥0</span></div>`;
-  return `<div class="allocrow"><div class="denom">${fmt(d)}</div>${input}<span class="cellmoney" id="salesAmount${i}">¥0</span><span class="remain" id="salesExtra${i}">0개</span></div>`;
+  return `<div class="allocrow sales-allocrow"><div class="sales-denom"><strong>${fmt(d)}</strong><small id="salesExtra${i}">현재 보유 0개</small></div>${input}<span class="cellmoney" id="salesAmount${i}">¥0</span></div>`;
 }
 $("actualRows").innerHTML=DENOMS.map((_,i)=>rowHTML("actual",i)).join("");
 $("salesRows").innerHTML=DENOMS.map((_,i)=>rowHTML("sales",i)).join("");
-$("remainingRows").innerHTML=DENOMS.map((d,i)=>`<div class="allocrow remainrow"><div class="denom">${fmt(d)}</div><span class="remain" id="remainQty${i}">0개</span><span class="cellmoney" id="remainAmount${i}">¥0</span></div>`).join("");
 function exchangeRows(type){
  return DENOMS.map((d,i)=>`<div class="exchange-row"><span>${fmt(d)}</span><input type="number" min="0" step="1" inputmode="numeric" placeholder="0" data-exchange="${type}" data-i="${i}" aria-label="${d}엔 ${type==="exchangeIn"?"교환기 투입":"교환기 수령"} 개수"></div>`).join("");
 }
@@ -774,11 +820,18 @@ const resultDifference = actual - expectedCashForComparison;
  const invalid=remainQty.some(n=>n<0)||exchangeOverdraw||exchangeMismatch;
  $("actualTotal").textContent=fmt(actual);$("actualBottom").textContent=fmt(actual);
  $("dashActualCash").textContent=fmt(actual);
- $("salesCashTotal").textContent=fmt(sales);$("fRemain").textContent=fmt(remain);
+ $("salesCashTotal").textContent=fmt(sales);
+ $("nextDayBalance").textContent=fmt(remain);
  $("collectionCashTarget").textContent=fmt(collectionTarget);
- $("stepActual").textContent=fmt(actual);
- $("stepExchange").textContent=exchangeEnabled?("− "+fmt(exchangeIn)+" / + "+fmt(exchangeOut)):"¥0 (교환 안 함)";
- $("stepSales").textContent="− "+fmt(sales);
+ const collectionGap=collectionTarget-sales;
+ const collectionSummary=$("collectionSummary");
+ const collectionProgress=collectionTarget>0?Math.min(100,(sales/collectionTarget)*100):0;
+ collectionSummary.classList.toggle("complete",collectionTarget>0&&collectionGap===0);
+ collectionSummary.classList.toggle("over",collectionGap<0);
+ $("collectionGapLabel").textContent=collectionGap>0?"남은 금액":collectionGap<0?"초과 금액":"목표 달성";
+ $("collectionGap").textContent=fmt(Math.abs(collectionGap));
+ $("collectionProgress").style.width=collectionProgress+"%";
+ $("collectionFeedback").textContent=collectionTarget<=0?"회수 목표 금액이 없어요.":collectionGap>0?"목표까지 "+fmt(collectionGap)+" 남았어요.":collectionGap<0?fmt(Math.abs(collectionGap))+" 초과 회수했어요.":"회수 목표를 달성했어요.";
  $("exchangeInTotal").textContent=fmt(exchangeIn);$("exchangeOutTotal").textContent=fmt(exchangeOut);
  const exchangeCheck=$("exchangeCheck");exchangeCheck.classList.toggle("bad",exchangeMismatch);
  if(!exchangeEnabled){$("exchangeCheckText").textContent="오늘은 현금 교환을 하지 않았어요.";$("exchangeCheckNote").textContent="회수 후 남은 현금이 그대로 최종 레지 현금이에요.";}
@@ -787,8 +840,8 @@ const resultDifference = actual - expectedCashForComparison;
  DENOMS.forEach((d,i)=>{
   $("actualAmount"+i).textContent=fmt(vals.actual[i]*d);
   $("salesAmount"+i).textContent=fmt(vals.sales[i]*d);
-  $("salesExtra"+i).textContent=afterExchangeQty[i]+"개";$("salesExtra"+i).classList.toggle("negative",afterExchangeQty[i]<0);
-  $("remainQty"+i).textContent=remainQty[i]+"개";$("remainQty"+i).classList.toggle("negative",remainQty[i]<0);$("remainAmount"+i).textContent=fmt(remainQty[i]*d);
+  $("salesExtra"+i).textContent=remainQty[i]+"개";$("salesExtra"+i).classList.toggle("negative",remainQty[i]<0);
+  
  });
 const salesGap = sales - collectionTarget;
 return {
