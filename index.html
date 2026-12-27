@@ -895,15 +895,29 @@ $("saveRecord").onclick = async () => {
   }
 };
 
-// 저장 목록 열기
-$("toggleRecords").onclick = async () => {
+// 저장 목록 열기 / 닫기
+$("toggleRecords").onclick = async (event) => {
+  event.stopPropagation();
   const list = $("recordList");
-  list.hidden = !list.hidden;
+  const willOpen = list.hidden;
+  list.hidden = !willOpen;
 
-  if (!list.hidden) {
+  if (willOpen) {
     await loadRecords();
   }
 };
+
+// 저장 목록 바깥을 클릭하면 닫기
+document.addEventListener("click", (event) => {
+  const list = $("recordList");
+  const toggle = $("toggleRecords");
+
+  if (!list.hidden &&
+      !list.contains(event.target) &&
+      !toggle.contains(event.target)) {
+    list.hidden = true;
+  }
+});
 
 // 저장 목록 불러오기
 async function loadRecords() {
@@ -979,6 +993,7 @@ async function loadRecord(id) {
     }
 
     restoreFormData(record.data);
+    $("recordList").hidden = true;
     showToast("불러오기 완료");
 
   } catch (error) {
@@ -1001,8 +1016,8 @@ async function deleteRecord(id) {
       throw new Error("삭제 실패");
     }
 
+    $("recordList").hidden = true;
     showToast("삭제 완료");
-    await loadRecords();
 
   } catch (error) {
     alert("삭제 실패: " + error.message);
