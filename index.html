@@ -369,19 +369,8 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
 
 <section class="page" id="page3">
  <div class="card">
-  <button class="exchange-accordion-toggle" type="button" id="depositAccordionToggle" aria-expanded="false" aria-controls="depositAccordionContent">
-   <span><strong>① 보증금</strong><small>보관할 개수 입력</small></span>
-   <span class="exchange-chevron" id="depositChevron">＋</span>
-  </button>
-  <div id="depositAccordionContent" hidden>
-   <div class="allochead deposithead"><span>권종</span><span>개수</span><span>금액</span></div>
-   <div id="depositRows"></div>
-   <div class="sumrow"><span>보증금 합계</span><strong id="depositTotal">¥0</strong></div>
-  </div>
- </div>
- <div class="card">
   <button class="exchange-accordion-toggle" type="button" id="exchangeAccordionToggle" aria-expanded="false" aria-controls="exchangeAccordionContent">
-   <span><strong>② 현금 교환</strong><small>필요한 날에만 사용</small></span>
+   <span><strong>① 현금 교환</strong><small>필요한 날에만 사용</small></span>
    <span class="exchange-chevron" id="exchangeChevron">＋</span>
   </button>
   <div id="exchangeAccordionContent" hidden>
@@ -413,7 +402,7 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
   </div>
  </div>
  <div class="card">
-  <div class="cardhead"><strong>③ 매출 회수</strong><span class="hint">회수할 개수</span></div>
+  <div class="cardhead"><strong>② 매출 회수</strong><span class="hint">회수할 개수</span></div>
   <div class="collection-target">
    <div><span>회수 목표</span><strong id="collectionCashTarget">¥0</strong></div>
    <small>매출 마감에서 계산된 금액이에요. 이 금액에 맞춰 지폐 개수를 입력해 주세요.</small>
@@ -423,12 +412,11 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
   <div class="sumrow"><span>회수 합계</span><strong id="salesCashTotal">¥0</strong></div>
  </div>
  <div class="card">
-  <div class="cardhead"><strong>④ 최종 잔액</strong><span class="hint">교환 후 매출 회수까지 반영</span></div>
+  <div class="cardhead"><strong>③ 최종 잔액</strong><span class="hint">교환 후 매출 회수까지 반영</span></div>
   <details class="balance-details">
    <summary>현금 계산 내역 보기</summary>
    <div class="balance-steps">
     <div><span>현재 현금</span><strong id="stepActual">¥0</strong></div>
-    <div><span>− 보증금 분리</span><strong id="stepDeposit">− ¥0</strong></div>
     <div><span>± 현금 교환</span><strong id="stepExchange">¥0</strong></div>
     <div><span>− 매출 회수</span><strong id="stepSales">− ¥0</strong></div>
    </div>
@@ -436,8 +424,7 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
   <div class="allochead remainhead"><span>권종</span><span>남은 개수</span><span>남은 금액</span></div>
   <div id="remainingRows"></div>
   <div class="sumrow"><span>다음 날 잔액</span><strong id="fRemain">¥0</strong></div>
-  <div class="sumrow deposit-kept"><span>보관 보증금</span><strong id="finalDepositTotal">¥0</strong></div>
-  <div class="note">다음 날 레지 준비금 목표는 ¥100,000이에요. 보증금은 레지 현금과 분리해 별도로 보관해요.</div>
+  <div class="note">다음 날 레지 준비금 목표는 ¥100,000이에요.</div>
  </div>
  <div class="actions close-actions">
   <button type="button" id="back2">← 매출 마감</button>
@@ -452,12 +439,29 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
   <input class="fieldinput" id="registerSales" type="text" inputmode="numeric" placeholder="0" style="height:48px;text-align:right;padding:0 14px;font-size:18px">
   <label class="sectionlabel" for="cardSales" style="display:block;margin-top:15px">카드</label>
   <input class="fieldinput" id="cardSales" type="text" inputmode="numeric" placeholder="0" style="height:48px;text-align:right;padding:0 14px;font-size:18px">
-  <label class="sectionlabel" for="depositSales" style="display:block;margin-top:15px">보증금</label>
-  <input class="fieldinput" id="depositSales" type="text" inputmode="numeric" placeholder="0" style="height:48px;text-align:right;padding:0 14px;font-size:18px">
- </div>
- <div class="card">
+  <div class="sectionlabel" style="display:block;margin-top:15px">보증금</div>
+  <div style="display:flex;gap:10px;margin:8px 0 12px">
+   <label style="display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;flex:1">
+    <input type="checkbox" id="depositCashEnabled" checked>
+    <strong>현금</strong>
+   </label>
+   <label style="display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;flex:1">
+    <input type="checkbox" id="depositCardEnabled">
+    <strong>카드</strong>
+   </label>
+  </div>
+  <div id="depositCashInput">
+   <input class="fieldinput" id="depositCashSales" type="text" inputmode="numeric" placeholder="현금 보증금 금액" style="height:48px;text-align:right;padding:0 14px;font-size:18px">
+  </div>
+  <div id="depositCardInput" hidden style="margin-top:10px">
+   <div style="display:flex;align-items:center;gap:10px">
+    <input class="fieldinput" id="depositCardCount" type="number" min="0" step="1" inputmode="numeric" placeholder="카드 장수" style="height:48px;text-align:right;padding:0 14px;font-size:18px;flex:1">
+    <span style="white-space:nowrap;font-size:13px;color:var(--muted);font-weight:800">장 × ¥1,000</span>
+   </div>
+  </div>
+  <div class="sectionlabel" style="display:block;margin-top:18px;margin-bottom:8px">기타</div>
   <details class="formula-details other-details">
-   <summary><span>기타</span><span class="hint" style="float:none;margin-left:8px">룸 차지 · 교환권 · 쿠폰 등</span></summary>
+   <summary><span class="hint" style="float:none;margin-left:0">룸 차지 · 교환권 · 쿠폰 등</span></summary>
    <div id="otherPaymentRows"></div>
    <button type="button" id="addOther" style="width:100%;height:42px;border:1px dashed #b8c9df;border-radius:11px;background:#f5f9ff;color:#2674d9;font-weight:850;font-size:12px">＋ 항목 추가</button>
    <div class="sumrow"><span>룸 차지 합계</span><strong id="roomChargeTotal">¥0</strong></div>
@@ -472,7 +476,7 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
     <div><span>총매출</span><strong id="calcRegister">¥0</strong></div>
     <div><span>− 카드</span><strong id="calcCard">¥0</strong></div>
     <div><span>− 기타</span><strong id="calcOther">¥0</strong></div>
-    <div><span>− 보증금</span><strong id="calcDepositSales">¥0</strong></div>
+    <div><span>− 보증금 합계</span><strong id="calcDepositSales">¥0</strong></div>
     <div class="strong"><span>현금 매출</span><strong id="calcCashSales">¥0</strong></div>
    </div>
   </details>
@@ -485,7 +489,7 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
    <div class="result-metric"><span>예상 레지 현금</span><strong id="resultExpectedCash">¥100,000</strong></div>
   </div>
   <div class="result-float"><span>기본 준비금</span><strong>¥100,000</strong></div>
-  <div class="result-float"><span>보증금</span><strong id="resultDepositCash">¥0</strong></div>
+  <div class="result-float"><span>보증금 합계 (현금 + 카드)</span><strong id="resultDepositCash">¥0</strong></div>
   <div class="result-check" id="resultCheck">
    <div class="result-check-icon" id="resultCheckIcon">✓</div>
    <div>
@@ -534,7 +538,6 @@ function rowHTML(type,i){
   return `<div class="allocrow"><div class="denom">${fmt(d)}</div>${input}<span class="cellmoney" id="salesAmount${i}">¥0</span><span class="remain" id="salesExtra${i}">0개</span></div>`;
 }
 $("actualRows").innerHTML=DENOMS.map((_,i)=>rowHTML("actual",i)).join("");
-$("depositRows").innerHTML=DENOMS.map((_,i)=>rowHTML("deposit",i)).join("");
 $("salesRows").innerHTML=DENOMS.map((_,i)=>rowHTML("sales",i)).join("");
 $("remainingRows").innerHTML=DENOMS.map((d,i)=>`<div class="allocrow remainrow"><div class="denom">${fmt(d)}</div><span class="remain" id="remainQty${i}">0개</span><span class="cellmoney" id="remainAmount${i}">¥0</span></div>`).join("");
 function exchangeRows(type){
@@ -542,13 +545,6 @@ function exchangeRows(type){
 }
 $("exchangeInRows").innerHTML=exchangeRows("exchangeIn");
 $("exchangeOutRows").innerHTML=exchangeRows("exchangeOut");
-$("depositAccordionToggle").addEventListener("click",()=>{
- const content=$("depositAccordionContent");
- const expanded=content.hidden;
- content.hidden=!expanded;
- $("depositAccordionToggle").setAttribute("aria-expanded",String(expanded));
- $("depositChevron").textContent=expanded?"−":"＋";
-});
 $("exchangeAccordionToggle").addEventListener("click",()=>{
  const content=$("exchangeAccordionContent");
  const expanded=content.hidden;
@@ -589,7 +585,8 @@ function otherPaymentAmount(x){
   const days=Math.min(7,Math.max(1,Math.floor(Number(x.days)||1)));
   return (NISEKO_VILLAGE_VOUCHER_PRICES[days]||0)*qty; // 1일 ¥8,600 × 일수 × 매수
  }
- if(x.kind==="town_student")return 15000*qty;
+ if(x.kind==="town_student")return 14000*qty;
+ if(x.kind==="town_student_daily")return 2200*qty;
  if(x.kind==="bus")return 8300*qty; // 버스 패키지 ¥8,300 × 매수
  return Math.max(0,Math.floor(Number(x.amount)||0));
 }
@@ -600,20 +597,23 @@ function otherPaymentFields(x,i){
   return `<div class="other-entry-fields">
    <div><label>투어패스 일수</label><select class="other-days" data-i="${i}">${[1,2,3,4,5,6,7].map(d=>`<option value="${d}" ${days===d?"selected":""}>${d}일</option>`).join("")}</select></div>
    <div><label>매수</label><input class="other-qty" data-i="${i}" type="number" min="1" step="1" value="${qty}"></div>
-  </div><div class="other-help">참고: All Mountain Lift Pass Voucher · 1일 ¥10,800 / 2일 ¥21,600 / 3일 ¥32,400 / 4일 ¥43,200 / 5일 ¥54,000 / 6일 ¥64,800 / 7일 ¥75,600. 1일권 가격 ¥10,800을 기준으로 일수만큼 계산합니다.</div>`;
+  </div>`;
  }
  if(x.kind==="niseko_village"){
   const days=Math.min(7,Math.max(1,Math.floor(Number(x.days)||1)));
   return `<div class="other-entry-fields">
    <div><label>니세코 빌리지 티켓 일수</label><select class="other-days" data-i="${i}">${[1,2,3,4,5,6,7].map(d=>`<option value="${d}" ${days===d?"selected":""}>${d}일</option>`).join("")}</select></div>
    <div><label>매수</label><input class="other-qty" data-i="${i}" type="number" min="1" step="1" value="${qty}"></div>
-  </div><div class="other-help">참고: Niseko Village 1Day Lift Pass Voucher · 1일 ¥8,600 / 2일 ¥17,200 / 3일 ¥25,800 / 4일 ¥34,400 / 5일 ¥43,000 / 6일 ¥51,600 / 7일 ¥60,200. 1일권 가격 ¥8,600을 기준으로 일수만큼 계산합니다.</div>`;
+  </div>`;
  }
  if(x.kind==="town_student"){
-  return `<div class="other-entry-fields"><div><label>대상</label><input value="町内学生" readonly></div><div><label>매수</label><input class="other-qty" data-i="${i}" type="number" min="1" step="1" value="${qty}"></div></div><div class="other-help">町内学生 추가 금액 · 1명당 ¥15,000</div>`;
+  return `<div class="other-entry-fields"><div><label>대상</label><input value="Season 町内学生" readonly></div><div><label>매수</label><input class="other-qty" data-i="${i}" type="number" min="1" step="1" value="${qty}"></div></div>`;
+ }
+ if(x.kind==="town_student_daily"){
+  return `<div class="other-entry-fields"><div><label>대상</label><input value="１日町内学生補助" readonly></div><div><label>매수</label><input class="other-qty" data-i="${i}" type="number" min="1" step="1" value="${qty}"></div></div>`;
  }
  if(x.kind==="bus"){
-  return `<div class="other-entry-fields"><div><label>이용권</label><input value="1일권 (고정)" readonly></div><div><label>매수</label><input class="other-qty" data-i="${i}" type="number" min="1" step="1" value="${qty}"></div></div><div class="other-help"><strong>Niseko Free Passport Bus Package</strong><br>1일권 참고 가격: <strong>¥8,300 / 매</strong><br>참고 합계: ¥${(8300*qty).toLocaleString("ja-JP")} (${qty}매) · 기타 결제 합계에 포함됩니다.</div>`;
+  return `<div class="other-entry-fields"><div><label>이용권</label><input value="1일권 (고정)" readonly></div><div><label>매수</label><input class="other-qty" data-i="${i}" type="number" min="1" step="1" value="${qty}"></div></div>`;
  }
  return `<div class="other-entry-fields">
   <div><label>${x.kind==="room"?"설명 (객실 번호 등)":"쿠폰 설명"}</label><input class="other-name" data-i="${i}" value="${esc(x.name)}" placeholder="${x.kind==="room"?"예: Room 990":"예: 식사 쿠폰"}"></div>
@@ -628,13 +628,14 @@ function renderOther(){
     <option value="room" ${x.kind==="room"?"selected":""}>룸 차지</option>
     <option value="tour" ${x.kind==="tour"?"selected":""}>All Mountain Lift Pass Voucher</option>
     <option value="niseko_village" ${x.kind==="niseko_village"?"selected":""}>Niseko Village 1Day Lift Pass Voucher</option>
-    <option value="town_student" ${x.kind==="town_student"?"selected":""}>町内学生 (¥15,000)</option>
+    <option value="town_student" ${x.kind==="town_student"?"selected":""}>Season 町内学生 (¥14,000)</option>
+    <option value="town_student_daily" ${x.kind==="town_student_daily"?"selected":""}>１日町内学生補助 (¥2,200)</option>
     <option value="bus" ${x.kind==="bus"?"selected":""}>Niseko Free Passport Bus Package</option>
     <option value="manual" ${x.kind==="manual"?"selected":""}>기타 쿠폰 (직접 입력)</option>
    </select>
    <button type="button" class="remove-other" data-i="${i}" aria-label="항목 삭제">×</button>
   </div>
-  ${["tour","niseko_village","town_student","bus"].includes(x.kind)?`<div class="other-entry-fields single"><div><label>설명</label><input class="other-name" data-i="${i}" value="${esc(x.name || (x.kind==="tour"?"All Mountain Lift Pass Voucher":x.kind==="niseko_village"?"Niseko Village 1Day Lift Pass Voucher":x.kind==="town_student"?"町内学生":"Niseko Free Passport Bus Package"))}" placeholder="설명"></div></div>`:""}
+  
   ${otherPaymentFields(x,i)}
   <div class="other-entry-fields single"><div><label>계산 금액</label><div class="other-amount-view">${fmt(otherPaymentAmount(x))}</div></div></div>
  </div>`).join("");
@@ -643,7 +644,8 @@ function renderOther(){
   if(x.kind==="room")x.name="룸 차지";
   else if(x.kind==="tour")x.name="All Mountain Lift Pass Voucher";
   else if(x.kind==="niseko_village")x.name="Niseko Village 1Day Lift Pass Voucher";
-  else if(x.kind==="town_student")x.name="町内学生";
+  else if(x.kind==="town_student")x.name="Season 町内学生";
+  else if(x.kind==="town_student_daily")x.name="１日町内学生補助";
   else if(x.kind==="bus")x.name="Niseko Free Passport Bus Package";
   else x.name="";
   x.amount=0;x.days=["tour","niseko_village"].includes(x.kind)?1:1;x.qty=1;renderOther();calculate();
@@ -692,30 +694,37 @@ function formatSalesInput(el){
  try{el.setSelectionRange(pos,pos);}catch(e){}
  calculate();
 }
-["registerSales","cardSales","depositSales"].forEach(id=>{const el=$(id);el.addEventListener("input",()=>formatSalesInput(el));});
-function salesTotals(){const register=numericValue($("registerSales").value),card=numericValue($("cardSales").value),depositSales=numericValue($("depositSales").value),other=otherPayments.reduce((s,x)=>s+otherPaymentAmount(normalizeOtherPayment(x)),0),roomCharge=otherPayments.reduce((s,x)=>{x=normalizeOtherPayment(x);return s+(x.kind==="room"?otherPaymentAmount(x):0);},0);return {register,card,depositSales,other,roomCharge,cash:register-card-other-depositSales,invalid:card+other+depositSales>register};}
+["registerSales","cardSales","depositCashSales"].forEach(id=>{const el=$(id);el.addEventListener("input",()=>formatSalesInput(el));});
+$("depositCardCount").addEventListener("input",calculate);
+function updateDepositInputs(){
+ $("depositCashInput").hidden=!$("depositCashEnabled").checked;
+ $("depositCardInput").hidden=!$("depositCardEnabled").checked;
+ calculate();
+}
+$("depositCashEnabled").addEventListener("change",updateDepositInputs);
+$("depositCardEnabled").addEventListener("change",updateDepositInputs);
+function salesTotals(){const register=numericValue($("registerSales").value),card=numericValue($("cardSales").value),depositCash=$("depositCashEnabled").checked?numericValue($("depositCashSales").value):0,depositCardCount=$("depositCardEnabled").checked?Math.max(0,Math.floor(Number($("depositCardCount").value)||0)):0,depositCard=depositCardCount*1000,depositSales=depositCash+depositCard,other=otherPayments.reduce((s,x)=>s+otherPaymentAmount(normalizeOtherPayment(x)),0),roomCharge=otherPayments.reduce((s,x)=>{x=normalizeOtherPayment(x);return s+(x.kind==="room"?otherPaymentAmount(x):0);},0);return {register,card,depositCash,depositCardCount,depositCard,depositSales,other,roomCharge,cash:register-card-other-depositSales,invalid:card+other+depositSales>register};
+}
+
 function calculateSalesUI(){
  const x=salesTotals();$("roomChargeTotal").textContent=fmt(x.roomCharge);$("otherTotal").textContent=fmt(x.other);$("calcRegister").textContent=fmt(x.register);$("calcCard").textContent="− "+fmt(x.card);$("calcOther").textContent="− "+fmt(x.other);$("calcDepositSales").textContent="− "+fmt(x.depositSales);$("calcCashSales").textContent=fmt(x.cash);
  const box=$("salesStatus");box.classList.toggle("bad",x.invalid);$("salesStatusIcon").textContent=x.invalid?"!":"✓";
- $("salesStatusText").textContent=x.invalid?"카드, 기타, 보증금 합계가 레지 매출보다 커요.":"현금 매출이 계산됐어요.";
+ $("salesStatusText").textContent=x.invalid?"카드, 기타, 현금·카드 보증금 합계가 레지 매출보다 커요.":"현금 매출이 계산됐어요.";
  $("salesStatusNote").textContent=x.invalid?"매출 금액을 다시 확인해 주세요.": "다음 단계에서 실제로 매출로 회수할 지폐·동전 합계와 비교할게요.";
  return x;
 }
 function calculate(){
  const actual=totals(vals.actual);
- const deposit=totals(vals.deposit);
  const salesClose=calculateSalesUI();
  // 예상 레지 현금에는 매출 입력의 보증금도 포함
- const expectedRegisterCash=salesClose.cash-salesClose.depositSales+100000;
- // 실제 센 현금에서 매출 입력 보증금을 제외한 금액을 현금 매출+준비금과 비교
- const actualWithoutDeposit=actual-salesClose.depositSales;
- const expectedCashForComparison=salesClose.cash+100000;
+ const expectedRegisterCash=salesClose.cash+100000;
+const expectedCashForComparison = expectedRegisterCash;
  $("resultCashSales").textContent=fmt(salesClose.cash);
  $("topSalesCash").textContent=fmt(salesClose.cash);
  $("resultExpectedCash").textContent=fmt(expectedRegisterCash);
  $("resultDepositCash").textContent=fmt(salesClose.depositSales);
- const isCorrect = actualWithoutDeposit === expectedCashForComparison && !salesClose.invalid;
- const resultDifference = actualWithoutDeposit - expectedCashForComparison;
+const isCorrect = actual === expectedCashForComparison && !salesClose.invalid;
+const resultDifference = actual - expectedCashForComparison;
  const resultCheck = $("resultCheck");
  resultCheck.classList.toggle("bad", !isCorrect);
  $("resultCheckIcon").textContent = isCorrect ? "✓" : "!";
@@ -725,7 +734,7 @@ function calculate(){
   resultCheckNote.textContent = "매출 금액을 먼저 확인해 주세요.";
   resultCheckNote.hidden = false;
  } else if (isCorrect && salesClose.depositSales > 0) {
-  resultCheckNote.textContent = "실제 레지 현금에서 매출 입력 보증금 " + fmt(salesClose.depositSales) + "을(를) 제외하면 예상 금액과 일치해요.";
+  resultCheckNote.textContent = "실제 레지 현금에서 현금 보증금 " + fmt(salesClose.depositCash) + "을(를) 제외하면 예상 금액과 일치해요.";
   resultCheckNote.hidden = false;
  } else if (resultDifference < 0) {
   resultCheckNote.textContent = fmt(Math.abs(resultDifference)) + " 부족해요. (보증금 제외 기준)";
@@ -745,20 +754,18 @@ function calculate(){
  const exchangeIn=exchangeEnabled?totals(vals.exchangeIn):0;
  const exchangeOut=exchangeEnabled?totals(vals.exchangeOut):0;
  // Order matters: count actual cash -> remove deposit -> apply optional exchange -> collect sales cash.
- const afterDepositQty=vals.actual.map((n,i)=>n-vals.deposit[i]);
+ const afterDepositQty=vals.actual.slice();
  const afterExchangeQty=afterDepositQty.map((n,i)=>n-(exchangeEnabled?vals.exchangeIn[i]:0)+(exchangeEnabled?vals.exchangeOut[i]:0));
  const remainQty=afterExchangeQty.map((n,i)=>n-vals.sales[i]);
  const remain=totals(remainQty);
- const afterDeposit=totals(afterDepositQty);
  const afterExchange=totals(afterExchangeQty);
  const exchangeMismatch=exchangeEnabled&&exchangeIn!==exchangeOut;
  const exchangeOverdraw=afterDepositQty.some((n,i)=>n-(exchangeEnabled?vals.exchangeIn[i]:0)<0);
- const invalid=remainQty.some(n=>n<0)||afterDepositQty.some(n=>n<0)||exchangeOverdraw||exchangeMismatch;
+ const invalid=remainQty.some(n=>n<0)||exchangeOverdraw||exchangeMismatch;
  $("actualTotal").textContent=fmt(actual);$("actualBottom").textContent=fmt(actual);$("topCashTotal").textContent=fmt(actual);
- $("depositTotal").textContent=fmt(deposit);$("salesCashTotal").textContent=fmt(sales);$("fRemain").textContent=fmt(remain);
- $("finalDepositTotal").textContent=fmt(deposit);
+ $("salesCashTotal").textContent=fmt(sales);$("fRemain").textContent=fmt(remain);
  $("collectionCashTarget").textContent=fmt(collectionTarget);
- $("stepActual").textContent=fmt(actual);$("stepDeposit").textContent="− "+fmt(deposit);
+ $("stepActual").textContent=fmt(actual);
  $("stepExchange").textContent=exchangeEnabled?("− "+fmt(exchangeIn)+" / + "+fmt(exchangeOut)):"¥0 (교환 안 함)";
  $("stepSales").textContent="− "+fmt(sales);
  $("exchangeInTotal").textContent=fmt(exchangeIn);$("exchangeOutTotal").textContent=fmt(exchangeOut);
@@ -768,14 +775,13 @@ function calculate(){
  else{$("exchangeCheckText").textContent="교환 금액이 일치해요.";$("exchangeCheckNote").textContent="투입과 수령 모두 "+fmt(exchangeIn)+" — 최종 레지 잔액에 반영했어요.";}
  DENOMS.forEach((d,i)=>{
   $("actualAmount"+i).textContent=fmt(vals.actual[i]*d);
-  $("depositAmount"+i).textContent=fmt(vals.deposit[i]*d);$("salesAmount"+i).textContent=fmt(vals.sales[i]*d);
+  $("salesAmount"+i).textContent=fmt(vals.sales[i]*d);
   $("salesExtra"+i).textContent=afterExchangeQty[i]+"개";$("salesExtra"+i).classList.toggle("negative",afterExchangeQty[i]<0);
   $("remainQty"+i).textContent=remainQty[i]+"개";$("remainQty"+i).classList.toggle("negative",remainQty[i]<0);$("remainAmount"+i).textContent=fmt(remainQty[i]*d);
  });
 const salesGap = sales - collectionTarget;
 return {
   actual,
-  deposit,
   sales,
   exchangeIn,
   exchangeOut,
@@ -796,7 +802,10 @@ function getFormData() {
     vals: JSON.parse(JSON.stringify(vals)),
     registerSales: $("registerSales").value,
     cardSales: $("cardSales").value,
-    depositSales: $("depositSales").value,
+    depositCashEnabled: $("depositCashEnabled").checked,
+    depositCardEnabled: $("depositCardEnabled").checked,
+    depositCashSales: $("depositCashSales").value,
+    depositCardCount: $("depositCardCount").value,
     otherPayments: JSON.parse(JSON.stringify(otherPayments)),
     exchangeEnabled: $("exchangeEnabled").checked
   };
@@ -819,8 +828,13 @@ function restoreFormData(data) {
 
   $("registerSales").value = data.registerSales ?? "";
   $("cardSales").value = data.cardSales ?? "";
-  $("depositSales").value = data.depositSales ?? "";
-  ["registerSales", "cardSales", "depositSales"].forEach(id => { const el = $(id); const digits = el.value.replace(/\D/g, ""); el.value = digits ? Number(digits).toLocaleString("ja-JP") : ""; });
+  $("depositCashEnabled").checked = data.depositCashEnabled ?? true;
+  $("depositCardEnabled").checked = data.depositCardEnabled ?? (Number(data.depositCardCount) > 0);
+  $("depositCashInput").hidden = !$("depositCashEnabled").checked;
+  $("depositCardInput").hidden = !$("depositCardEnabled").checked;
+  $("depositCashSales").value = data.depositCashSales ?? data.depositSales ?? "";
+  $("depositCardCount").value = data.depositCardCount ?? "";
+  ["registerSales", "cardSales", "depositCashSales"].forEach(id => { const el = $(id); const digits = el.value.replace(/\D/g, ""); el.value = digits ? Number(digits).toLocaleString("ja-JP") : ""; });
 
   otherPayments = Array.isArray(data.otherPayments)
     ? data.otherPayments.map(x => normalizeOtherPayment({...x}))
