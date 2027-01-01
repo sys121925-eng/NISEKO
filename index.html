@@ -354,6 +354,7 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
 .sales-denom{display:flex;flex-direction:column;gap:3px;min-width:0}
 .sales-denom strong{font-size:14px;font-weight:800;letter-spacing:-.35px;line-height:1.25;white-space:nowrap}
 .sales-denom small{font-size:10px;color:#8994a3;font-weight:600;letter-spacing:-.1px;line-height:1.35;white-space:nowrap}
+.sales-denom .sales-remain-value{font-size:10px;color:#4b80ed;font-weight:800;letter-spacing:-.1px;line-height:1.35;white-space:nowrap}
 .sales-allocrow .fieldinput{width:76px;font-family:inherit;font-size:14px;font-weight:750;line-height:1;text-align:center}
 .sales-allocrow .cellmoney{text-align:right;white-space:nowrap;font-size:14px;font-weight:750;letter-spacing:-.25px;font-variant-numeric:tabular-nums}
 @media(max-width:600px){
@@ -382,13 +383,29 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
 .next-day-balance strong{font-size:27px;font-weight:950;letter-spacing:-.6px;color:#202733;font-variant-numeric:tabular-nums;white-space:nowrap}
 @media(max-width:520px){.next-day-balance{padding:16px 18px;border-radius:16px;margin:14px 0 18px}.next-day-balance span{font-size:13px}.next-day-balance strong{font-size:22px}}
 
+
+/* Added language switch */
+.language-switch{height:34px;padding:0 10px;border:1px solid #e5eaf1;border-radius:10px;background:#fff;color:#536174;font-size:12px;font-weight:850;cursor:pointer}
+.page-header{position:relative}
+
+
+
+/* Room charge nested rows */
+.room-charge-list{display:flex;flex-direction:column;gap:10px;width:100%}
+.room-charge-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 38px;gap:10px;align-items:end;padding:10px;background:#f8fafc;border:1px solid #e5eaf0;border-radius:12px}
+.room-charge-row>div{min-width:0}
+.room-charge-row label{display:block;margin:0 0 6px;color:var(--muted);font-size:11px;font-weight:800}
+.room-charge-row input{width:100%;min-width:0;box-sizing:border-box}
+.remove-room-sub{height:40px;border:0;border-radius:10px;background:#fff0f0;color:#d94a4a;font-size:20px;font-weight:900}
+.add-room-sub{align-self:flex-start;border:1px dashed #b8c9df;border-radius:10px;background:#f5f9ff;color:#2674d9;padding:10px 14px;font-size:12px;font-weight:850}
+@media(max-width:520px){.room-charge-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px;gap:6px}.room-charge-row input{font-size:14px}}
 </style>
 </head>
 <body>
 <main class="app">
 <header class="page-header">
  <div class="brand"><div class="logo">₩</div><span>현금 마감</span></div>
- <div class="date" id="today"></div>
+ <div style="display:flex;align-items:center;gap:9px"><button type="button" id="languageSwitch" class="language-switch">🇰🇷 한국어</button><div class="date" id="today"></div></div>
 </header>
 
 <nav class="tabs" aria-label="화면 이동">
@@ -549,11 +566,11 @@ h1{font-size:25px;letter-spacing:-1px;margin:0 0 18px;font-weight:900}
   </div>
   <div class="sectionlabel" style="display:block;margin-top:18px;margin-bottom:8px">기타</div>
   <div class="other-details">
-   <div class="other-details-heading">룸 차지 · 교환권 · 쿠폰 등</div>
+   <div class="other-details-heading">Room Charge · Vouchers · Coupons</div>
    <div id="otherPaymentRows"></div>
-   <button type="button" id="addOther" style="width:100%;height:42px;border:1px dashed #b8c9df;border-radius:11px;background:#f5f9ff;color:#2674d9;font-weight:850;font-size:12px">＋ 항목 추가</button>
-   <div class="sumrow"><span>룸 차지 합계</span><strong id="roomChargeTotal">¥0</strong></div>
-   <div class="sumrow"><span>기타 합계</span><strong id="otherTotal">¥0</strong></div>
+   <button type="button" id="addOther" style="width:100%;height:42px;border:1px dashed #b8c9df;border-radius:11px;background:#f5f9ff;color:#2674d9;font-weight:850;font-size:12px">＋ Add item</button>
+   <div class="sumrow"><span>Room Charge Total</span><strong id="roomChargeTotal">¥0</strong></div>
+   <div class="sumrow"><span>Other Total</span><strong id="otherTotal">¥0</strong></div>
   </div>
  </div>
  <div class="actions"><button type="button" id="back1">← 현금 세기</button><button type="button" class="primary" id="next3">다음 · 현금 분배하기 →</button></div>
@@ -593,7 +610,7 @@ function rowHTML(type,i){
  const label=type==="deposit"?"보증금":type==="sales"?"매출 회수":"준비금 목표";
  const input=`<input class="fieldinput" data-type="${type}" data-i="${i}" type="number" min="0" step="1" inputmode="numeric" placeholder="0" aria-label="${d}엔 ${label} 개수">`;
   if(type==="deposit")return `<div class="allocrow depositrow"><div class="denom">${fmt(d)}</div>${input}<span class="cellmoney" id="depositAmount${i}">¥0</span></div>`;
-  return `<div class="allocrow sales-allocrow"><div class="sales-denom"><strong>${fmt(d)}</strong><small id="salesExtra${i}">현재 보유 0개</small></div>${input}<span class="cellmoney" id="salesAmount${i}">¥0</span></div>`;
+  return `<div class="allocrow sales-allocrow"><div class="sales-denom"><strong>${fmt(d)}</strong><small id="salesExtra${i}">현재 보유 0개</small><small class="sales-remain-value" id="salesRemainAmount${i}">¥0</small></div>${input}<span class="cellmoney" id="salesAmount${i}">¥0</span></div>`;
 }
 $("actualRows").innerHTML=DENOMS.map((_,i)=>rowHTML("actual",i)).join("");
 $("salesRows").innerHTML=DENOMS.map((_,i)=>rowHTML("sales",i)).join("");
@@ -619,18 +636,22 @@ window.cashAppNav=nav;
 $("tab0").onclick=()=>nav(0);$("tab1").onclick=()=>nav(1);$("tab2").onclick=()=>nav(2);$("tab3").onclick=()=>nav(3);$("next2").onclick=()=>nav(2);$("back1").onclick=()=>nav(1);$("next3").onclick=()=>nav(3);$("back2").onclick=()=>nav(2);
 document.querySelectorAll("[data-type]").forEach(input=>input.addEventListener("input",()=>{const t=input.dataset.type,i=Number(input.dataset.i),v=input.value.trim()===""?0:Number(input.value);vals[t][i]=Number.isFinite(v)&&v>=0?Math.floor(v):0;calculate();}));
 function totals(a){return a.reduce((s,n,i)=>s+n*DENOMS[i],0)}
-let otherPayments=[{kind:"room",name:"룸 차지",amount:0}];
+let otherPayments=[{kind:"room",name:"Room Charge",amount:0,roomItems:[{name:"",amount:0}]}];
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 const TOUR_VOUCHER_PRICES={1:10800,2:21600,3:32400,4:43200,5:54000,6:64800,7:75600};
 const NISEKO_VILLAGE_VOUCHER_PRICES={1:8600,2:17200,3:25800,4:34400,5:43000,6:51600,7:60200};
 function normalizeOtherPayment(x){
  if(!x.kind){
-  x.kind=(String(x.name||"").includes("룸 차지"))?"room":"manual";
+  x.kind=(String(x.name||"").includes("룸 차지") || String(x.name||"").toLowerCase().includes("room charge"))?"room":"manual";
  }
- // 예전 저장 데이터의 수량 필드명도 호환
  if(x.qty===undefined || x.qty===null || x.qty==="") x.qty=x.quantity ?? x.count ?? 1;
  x.qty=Math.max(0,Math.floor(Number(x.qty)||0));
  if(["tour","niseko_village"].includes(x.kind) && (x.days===undefined || x.days===null || x.days==="")) x.days=x.day ?? 1;
+ if(x.kind==="room"){
+  if(!Array.isArray(x.roomItems) || !x.roomItems.length){
+   x.roomItems=[{name:x.name && x.name!=="룸 차지" ? x.name : "", amount:Math.max(0,Math.floor(Number(x.amount)||0))}];
+  }
+ }
  return x;
 }
 function otherPaymentAmount(x){
@@ -646,10 +667,20 @@ function otherPaymentAmount(x){
  if(x.kind==="town_student")return 14000*qty;
  if(x.kind==="town_student_daily")return 2200*qty;
  if(x.kind==="bus")return 8300*qty; // 버스 패키지 ¥8,300 × 매수
+ if(x.kind==="room")return (x.roomItems||[]).reduce((sum,item)=>sum+Math.max(0,Math.floor(Number(item.amount)||0)),0);
  return Math.max(0,Math.floor(Number(x.amount)||0));
 }
 function otherPaymentFields(x,i){
  const qty=Math.max(1,Math.floor(Number(x.qty)||1));
+ if(x.kind==="room"){
+  return `<div class="room-charge-list">${(x.roomItems||[]).map((item,j)=>`<div class="room-charge-row">
+   <div><label>Room / Guest</label><input class="room-sub-name" data-i="${i}" data-j="${j}" value="${esc(item.name||"")}" placeholder="e.g. Room 990"></div>
+   <div><label>Amount (JPY)</label><input class="room-sub-amount" data-i="${i}" data-j="${j}" type="number" min="0" step="1" inputmode="numeric" value="${item.amount||""}" placeholder="Amount"></div>
+   <button type="button" class="remove-room-sub" data-i="${i}" data-j="${j}" aria-label="Remove room charge">×</button>
+  </div>`).join("")}
+  <button type="button" class="add-room-sub" data-i="${i}">＋ Add another room charge</button>
+  </div>`;
+ }
  if(x.kind==="tour"){
   const days=Math.min(7,Math.max(1,Math.floor(Number(x.days)||1)));
   return `<div class="other-entry-fields">
@@ -683,23 +714,23 @@ function renderOther(){
  $("otherPaymentRows").innerHTML=otherPayments.map((x,i)=>`<div class="other-entry">
   <div class="other-entry-top">
    <select class="other-kind" data-i="${i}" aria-label="기타 항목 종류">
-    <option value="room" ${x.kind==="room"?"selected":""}>룸 차지</option>
+    <option value="room" ${x.kind==="room"?"selected":""}>Room Charge</option>
     <option value="tour" ${x.kind==="tour"?"selected":""}>All Mountain Lift Pass Voucher</option>
     <option value="niseko_village" ${x.kind==="niseko_village"?"selected":""}>Niseko Village 1Day Lift Pass Voucher</option>
     <option value="town_student" ${x.kind==="town_student"?"selected":""}>Season 町内学生 (¥14,000)</option>
     <option value="town_student_daily" ${x.kind==="town_student_daily"?"selected":""}>１日町内学生補助 (¥2,200)</option>
     <option value="bus" ${x.kind==="bus"?"selected":""}>FP Bus Pakage</option>
-    <option value="manual" ${x.kind==="manual"?"selected":""}>기타 쿠폰 (직접 입력)</option>
+    <option value="manual" ${x.kind==="manual"?"selected":""}>Other Coupon (Manual)</option>
    </select>
    <button type="button" class="remove-other" data-i="${i}" aria-label="항목 삭제">×</button>
   </div>
   
   ${otherPaymentFields(x,i)}
-  <div class="other-entry-fields single"><div><label>계산 금액</label><div class="other-amount-view">${fmt(otherPaymentAmount(x))}</div></div></div>
+  <div class="other-entry-fields single"><div><label>Calculated Amount</label><div class="other-amount-view">${fmt(otherPaymentAmount(x))}</div></div></div>
  </div>`).join("");
  document.querySelectorAll(".other-kind").forEach(el=>el.addEventListener("change",()=>{
   const x=otherPayments[+el.dataset.i];x.kind=el.value;
-  if(x.kind==="room")x.name="룸 차지";
+  if(x.kind==="room")x.name="Room Charge";
   else if(x.kind==="tour")x.name="All Mountain Lift Pass Voucher";
   else if(x.kind==="niseko_village")x.name="Niseko Village 1Day Lift Pass Voucher";
   else if(x.kind==="town_student")x.name="Season 町内学生";
@@ -707,6 +738,28 @@ function renderOther(){
   else if(x.kind==="bus")x.name="FP Bus Pakage";
   else x.name="";
   x.amount=0;x.days=["tour","niseko_village"].includes(x.kind)?1:1;x.qty=1;renderOther();calculate();
+ }));
+ document.querySelectorAll(".add-room-sub").forEach(el=>el.addEventListener("click",()=>{
+  const x=otherPayments[+el.dataset.i];
+  if(!Array.isArray(x.roomItems))x.roomItems=[];
+  x.roomItems.push({name:"",amount:0});
+  renderOther();calculate();
+ }));
+ document.querySelectorAll(".remove-room-sub").forEach(el=>el.addEventListener("click",()=>{
+  const x=otherPayments[+el.dataset.i],j=+el.dataset.j;
+  if(x.roomItems.length>1)x.roomItems.splice(j,1);
+  else x.roomItems[0]={name:"",amount:0};
+  renderOther();calculate();
+ }));
+ document.querySelectorAll(".room-sub-name").forEach(el=>el.addEventListener("input",()=>{
+  const x=otherPayments[+el.dataset.i];x.roomItems[+el.dataset.j].name=el.value;
+ }));
+ document.querySelectorAll(".room-sub-amount").forEach(el=>el.addEventListener("input",()=>{
+  const x=otherPayments[+el.dataset.i];x.roomItems[+el.dataset.j].amount=Math.max(0,Math.floor(Number(el.value)||0));
+  const entry=el.closest(".other-entry");
+  const view=entry && entry.querySelector(".other-amount-view");
+  if(view)view.textContent=fmt(otherPaymentAmount(x));
+  calculate();
  }));
  document.querySelectorAll(".other-name").forEach(el=>el.addEventListener("input",()=>{otherPayments[+el.dataset.i].name=el.value;}));
  document.querySelectorAll(".other-amount").forEach(el=>el.addEventListener("input",()=>{
@@ -737,9 +790,9 @@ function renderOther(){
    }
   });
  });
- document.querySelectorAll(".remove-other").forEach(el=>el.addEventListener("click",()=>{if(otherPayments.length>1){otherPayments.splice(+el.dataset.i,1);}else{otherPayments[0]={kind:"room",name:"룸 차지",amount:0};}renderOther();calculate();}));
+ document.querySelectorAll(".remove-other").forEach(el=>el.addEventListener("click",()=>{if(otherPayments.length>1){otherPayments.splice(+el.dataset.i,1);}else{otherPayments[0]={kind:"room",name:"Room Charge",amount:0,roomItems:[{name:"",amount:0}]};}renderOther();calculate();}));
 }
-$("addOther").onclick=()=>{otherPayments.push({kind:"room",name:"룸 차지",amount:0});renderOther();calculate();};
+$("addOther").onclick=()=>{otherPayments.push({kind:"room",name:"Room Charge",amount:0,roomItems:[{name:"",amount:0}]});renderOther();calculate();};
 function numericValue(value){return Number(String(value??"").replace(/[^0-9]/g,""))||0;}
 function formatSalesInput(el){
  const start=el.selectionStart??el.value.length;
@@ -840,7 +893,7 @@ const resultDifference = actual - expectedCashForComparison;
  DENOMS.forEach((d,i)=>{
   $("actualAmount"+i).textContent=fmt(vals.actual[i]*d);
   $("salesAmount"+i).textContent=fmt(vals.sales[i]*d);
-  $("salesExtra"+i).textContent=remainQty[i]+"개";$("salesExtra"+i).classList.toggle("negative",remainQty[i]<0);
+  $("salesExtra"+i).textContent=remainQty[i]+"개";$("salesExtra"+i).classList.toggle("negative",remainQty[i]<0);$("salesRemainAmount"+i).textContent=fmt(remainQty[i]*d);$("salesRemainAmount"+i).classList.toggle("negative",remainQty[i]<0);
   
  });
 const salesGap = sales - collectionTarget;
@@ -1083,5 +1136,206 @@ $("today").textContent=new Intl.DateTimeFormat("ja-JP",{year:"numeric",month:"2-
 renderOther();calculate();
 })();
 </script>
+
+<script>
+(function () {
+  "use strict";
+
+  // 한국어 문구를 key로, 영어 문구를 value로 관리합니다.
+  const translations = {
+  "현금 마감": "Cash Closing",
+  "결과": "Summary",
+  "현금 입력": "Cash Count",
+  "매출 입력": "Sales Entry",
+  "현금 분배": "Cash Distribution",
+  "오늘 마감 요약": "Today’s Closing Summary",
+  "자동 계산": "Auto Calculated",
+  "오늘 현금 매출": "Today’s Cash Sales",
+  "예상 레지 현금": "Expected Register Cash",
+  "자세히 보기": "View Details",
+  "총매출": "Total Sales",
+  "카드": "Card",
+  "기타": "Other",
+  "보증금 합계": "Total Deposits",
+  "현금 매출": "Cash Sales",
+  "현재 실제 현금": "Actual Cash on Hand",
+  "보증금 합계 (현금 + 카드)": "Total Deposits (Cash + Card)",
+  "입력 대기": "Waiting for Input",
+  "현금과 매출을 입력하면 마감 결과가 여기에 표시돼요.": "Enter cash and sales to see the closing result here.",
+  "＋ 매출 입력": "＋ Enter Sales",
+  "💾 마감 기록": "💾 Closing Records",
+  "저장한 마감 내역을 확인할 수 있어요.": "View your saved closing records.",
+  "📋 저장 목록": "📋 Saved Records",
+  "① 현재 현금": "① Current Cash",
+  "현재 레지 현금 전체": "Total cash currently in the register",
+  "현금 합계": "Cash Total",
+  "권종": "Denomination",
+  "개수": "Quantity",
+  "금액": "Amount",
+  "현재 현금 합계": "Current Cash Total",
+  "현재 레지에 있는 지폐와 동전을 종류별로 세어 입력해 주세요.": "Count and enter each type of bill and coin currently in the register.",
+  "다음 →": "Next →",
+  "① 현금 교환": "① Cash Exchange",
+  "필요한 날에만 사용": "Use only when needed",
+  "현금 교환 여부": "Cash Exchange",
+  "교환하지 않았다면 켜지 않아도 돼요.": "Leave this off if no cash was exchanged.",
+  "교환기에 넣은 지폐와 받은 지폐를 각각 입력해 주세요. 교환 전후 금액은 같아야 해요.": "Enter the bills put into and received from the exchange machine. The amounts must match.",
+  "교환 투입": "Cash Inserted",
+  "보증금 분리 후 남은 현금에서 차감": "Deducted from cash after deposits are separated",
+  "투입 합계": "Total Inserted",
+  "교환 수령": "Cash Received",
+  "레지에 다시 더해짐": "Added back to the register",
+  "수령 합계": "Total Received",
+  "교환 금액을 입력해 주세요.": "Enter the exchange amounts.",
+  "투입 금액과 수령 금액이 같아야 해요.": "The inserted and received amounts must match.",
+  "② 매출 회수": "② Cash Collection",
+  "회수할 개수": "Quantity to Collect",
+  "회수 목표": "Collection Target",
+  "현재 회수": "Collected",
+  "목표 달성": "Target Reached",
+  "회수 목표 금액이 없어요.": "There is no collection target.",
+  "회수 개수": "Collection Qty",
+  "다음 날 잔액": "Next-Day Balance",
+  "← 매출 마감": "← Sales Entry",
+  "💾 현재 마감 저장": "💾 Save Current Closing",
+  "② 매출 입력": "② Sales Entry",
+  "레지 매출 내역 입력": "Enter register sales",
+  "보증금": "Deposit",
+  "현금": "Cash",
+  "현금 보증금 금액": "Cash deposit amount",
+  "카드 장수": "Number of card deposits",
+  "장 × ¥1,000": "items × ¥1,000",
+  "룸 차지 · 교환권 · 쿠폰 등": "Room charges · Vouchers · Coupons",
+  "＋ 항목 추가": "＋ Add Item",
+  "룸 차지 합계": "Room Charge Total",
+  "기타 합계": "Other Total",
+  "← 현금 세기": "← Cash Count",
+  "다음 · 현금 분배하기 →": "Next · Cash Distribution →",
+  "룸 차지": "Room Charge",
+  "All Mountain Lift Pass Voucher": "All Mountain Lift Pass Voucher",
+  "Niseko Village 1Day Lift Pass Voucher": "Niseko Village 1Day Lift Pass Voucher",
+  "Season 町内学生 (¥14,000)": "Season Local Student (¥14,000)",
+  "１日町内学生補助 (¥2,200)": "1-Day Local Student Subsidy (¥2,200)",
+  "Niseko Free Passport Bus Package": "FP Bus Pakage",
+  "기타 쿠폰 (직접 입력)": "Other Coupon (Manual Entry)",
+  "설명 (객실 번호 등)": "Description (Room Number, etc.)",
+  "쿠폰 설명": "Coupon Description",
+  "예: Room 990": "e.g. Room 990",
+  "예: 식사 쿠폰": "e.g. Meal Coupon",
+  "금액 (엔)": "Amount (JPY)",
+  "계산 금액": "Calculated Amount",
+  "투어패스 일수": "Tour Pass Days",
+  "니세코 빌리지 티켓 일수": "Niseko Village Ticket Days",
+  "매수": "Quantity",
+  "대상": "Category",
+  "이용권": "Pass",
+  "1일권 (고정)": "1-Day Pass (Fixed)",
+  "현재 보유 0개": "0 available",
+  "개": "pcs",
+  "남은 금액": "Remaining",
+  "초과 금액": "Over",
+  "목표까지 ": "Remaining to target: ",
+  " 남았어요.": " remaining.",
+  " 초과 회수했어요.": " collected over target.",
+  "회수 목표를 달성했어요.": "Collection target reached.",
+  "회수 후 남은 현금이 그대로 최종 레지 현금이에요.": "The remaining cash after collection stays in the register.",
+  "오늘은 현금 교환을 하지 않았어요.": "No cash exchange today.",
+  "교환 전후 금액이 일치하지 않아요.": "The exchange amounts do not match.",
+  "교환 내역을 확인해 주세요.": "Please check the exchange details.",
+  "교환 금액이 일치해요.": "The exchange amounts match.",
+  "투입과 수령 모두 ": "Inserted and received: ",
+  " — 최종 레지 잔액에 반영했어요.": " — applied to the final register balance.",
+  "보증금 제외 시 일치해요.": "Matches after excluding deposits.",
+  "맞아요": "Correct",
+  "틀려요": "Does not match",
+  "매출 금액을 먼저 확인해 주세요.": "Please check the sales amounts first.",
+  "실제 레지 현금에서 현금 보증금 ": "After subtracting the cash deposit of ",
+  "을(를) 제외하면 예상 금액과 일치해요.": " from actual register cash, it matches the expected amount.",
+  " 부족해요. (보증금 제외 기준)": " short. (excluding deposits)",
+  " 많아요. (보증금 제외 기준)": " over. (excluding deposits)",
+  "저장된 데이터 형식이 올바르지 않습니다.": "The saved data format is invalid.",
+  "저장 완료": "Saved successfully",
+  "저장 실패": "Save failed",
+  "불러오는 중...": "Loading...",
+  "목록 조회 실패": "Failed to load records",
+  "저장된 기록이 없습니다.": "No saved records.",
+  "현금 ¥": "Cash ¥",
+  "· 매출 ¥": "· Sales ¥",
+  "불러오기": "Load",
+  "삭제": "Delete",
+  "이 기록을 불러올까요? 현재 입력 내용은 바뀝니다.": "Load this record? Current entries will be replaced.",
+  "불러오기 완료": "Loaded successfully",
+  "불러오기 실패": "Failed to load",
+  "이 기록을 정말 삭제할까요?": "Are you sure you want to delete this record?",
+  "삭제 완료": "Deleted successfully",
+  "삭제 실패": "Failed to delete"
+};
+  const originalText = new WeakMap();
+  const originalAttributes = new WeakMap();
+  const attributeNames = ["placeholder", "aria-label", "title"];
+  let currentLang = localStorage.getItem("niseko-language") || "ko";
+
+  function t(key) {
+    return translations[key] || key;
+  }
+
+  function translateText(koreanText) {
+    let result = koreanText;
+    Object.keys(translations).sort((a, b) => b.length - a.length).forEach((key) => {
+      result = result.split(key).join(t(key));
+    });
+    return result;
+  }
+
+  function applyLanguage() {
+    const useEnglish = currentLang === "en";
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+
+    nodes.forEach((node) => {
+      if (!node.parentElement || node.parentElement.closest("#languageSwitch")) return;
+      if (!originalText.has(node)) originalText.set(node, node.nodeValue);
+      const korean = originalText.get(node);
+      node.nodeValue = useEnglish ? translateText(korean) : korean;
+    });
+
+    document.querySelectorAll("*").forEach((element) => {
+      if (element.closest("#languageSwitch")) return;
+      attributeNames.forEach((name) => {
+        if (!element.hasAttribute(name)) return;
+        let saved = originalAttributes.get(element);
+        if (!saved) { saved = {}; originalAttributes.set(element, saved); }
+        if (!(name in saved)) saved[name] = element.getAttribute(name);
+        element.setAttribute(name, useEnglish ? translateText(saved[name]) : saved[name]);
+      });
+    });
+
+    document.documentElement.lang = currentLang;
+    const button = document.getElementById("languageSwitch");
+    if (button) button.textContent = useEnglish ? "🇺🇸 English" : "🇰🇷 한국어";
+  }
+
+  // 입력이나 버튼 동작으로 새 화면 문구가 생성된 뒤 번역을 다시 적용합니다.
+  // DOM을 계속 감시하는 MutationObserver는 사용하지 않습니다.
+  ["click", "input", "change"].forEach((eventName) => {
+    document.addEventListener(eventName, () => {
+      if (currentLang !== "en") return;
+      window.setTimeout(applyLanguage, 0);
+      window.setTimeout(applyLanguage, 300);
+      window.setTimeout(applyLanguage, 1200);
+    }, true);
+  });
+
+  document.getElementById("languageSwitch")?.addEventListener("click", () => {
+    currentLang = currentLang === "ko" ? "en" : "ko";
+    localStorage.setItem("niseko-language", currentLang);
+    applyLanguage();
+  });
+
+  applyLanguage();
+})();
+</script>
+
 </body>
 </html>
